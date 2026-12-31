@@ -20,22 +20,22 @@ const posts: Post[] = allPosts.filter((p) => postIds.includes(p.id));
   <div class="container">
     <header class="page-hero">
       <div>
-        <div class="eyebrow">TAG</div>
-        <h1><span class="hash">#</span>{name}</h1>
-        <nav class="crumb mono" aria-label="标签路径"><a href="/tags/">Tags</a><span>/</span><span class="current">{name}</span></nav>
+        <h1><span class="hash" aria-hidden="true">#</span>{name}</h1>
+        <nav class="crumb" aria-label="标签路径"><a href="/tags/">Tags</a><span aria-hidden="true">/</span><span class="current">{name}</span></nav>
       </div>
       <p class="hero-note">{count} notes tagged with #{name}.</p>
     </header>
     <div class="list-wrap">
-      <PostList posts={posts} compact />
+      <PostList posts={posts} compact headingLevel={2} />
     </div>
   </div>
 </BaseLayout>
 
 <style>
-  .hash { color: var(--accent-primary); font-family: var(--font-mono); font-weight: 400; }
-  .crumb { display: flex; gap: 8px; font-size: 0.74rem; color: var(--text-secondary); margin-top: 16px; }
-  .crumb a:hover { color: var(--accent-strong); }
+  .hash { color: var(--accent-primary); font-family: var(--font-mono); font-weight: 400; font-size: 0.82em; }
+  .crumb { display: flex; gap: 8px; font-family: var(--font-ui); font-size: 0.75rem; color: var(--text-secondary); margin-top: 16px; }
+  .crumb a { transition: color 0.15s; }
+  .crumb a:hover { color: var(--accent-primary); }
   .crumb .current { color: var(--text-primary); }
   .list-wrap { padding-top: 18px; }
 </style>

@@ -2,14 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
 import { getSortedPosts, getTagList, getCategoryTree, flattenCategories } from '../lib/content';
-import { projects } from '../data/projects';
 import { site } from '../data/site';
 
 const posts = await getSortedPosts();
 const tags = getTagList(posts);
 const categories = flattenCategories(getCategoryTree(posts));
 const latest = posts.slice(0, 5);
-const featured = projects.filter((p) => p.featured).slice(0, 3);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -23,36 +21,29 @@ const jsonLd = {
 <BaseLayout jsonLd={jsonLd}>
   <section class="home-hero container">
     <div class="hero-copy">
-      <div class="eyebrow">PERSONAL NOTEBOOK · WEB SECURITY / CTF / LINUX</div>
       <h1>记下做的题，<br /><span class="soft">也记下为什么。</span></h1>
       <p class="hero-desc">
         {site.description}做完题后留下的记录、踩过的坑，和一些想到什么写什么的东西。
       </p>
       <div class="hero-actions">
-        <a class="btn-primary" href="/blog/">Browse notes <span aria-hidden="true">→</span></a>
-        <a class="btn-ghost" href="/about/">About me</a>
+        <a class="hero-link" href="/blog/">Read the notes <span aria-hidden="true">→</span></a>
+        <a class="hero-link muted" href="/about/">About me</a>
       </div>
     </div>
     <aside class="hero-aside" aria-label="站点摘要">
-      <div class="note-card">
-        <div class="note-head">
-          <img src="/img/my-avatar.png" alt="Xendr1a 头像" width="56" height="56" />
-          <div>
-            <div class="note-name">Xendr1a</div>
-            <div class="note-sub mono">notes &amp; writeups</div>
-          </div>
+      <div class="author-line">
+        <img src="/img/my-avatar.png" alt="Xendr1a 头像" width="48" height="48" />
+        <div>
+          <div class="author-name">Xendr1a</div>
+          <div class="author-sub">notes &amp; writeups</div>
         </div>
-        <p class="note-quote">“还要拐几个弯才能到呢”</p>
-        <div class="note-stats mono">
-          <span><b>{posts.length}</b> notes</span>
-          <span><b>{tags.length}</b> tags</span>
-          <span><b>{categories.length}</b> cats</span>
-        </div>
-        <div class="note-links mono">
-          <a href={site.github} target="_blank" rel="noopener noreferrer">github ↗</a>
-          <a href={site.cnblogs} target="_blank" rel="noopener noreferrer">cnblogs ↗</a>
-          <a href="/rss.xml">rss ↗</a>
-        </div>
+      </div>
+      <p class="hero-quote">“还要拐几个弯才能到呢”</p>
+      <p class="hero-stats">{posts.length} notes · {tags.length} tags · {categories.length} categories</p>
+      <div class="hero-links">
+        <a href={site.github} target="_blank" rel="noopener noreferrer">github ↗</a>
+        <a href={site.cnblogs} target="_blank" rel="noopener noreferrer">cnblogs ↗</a>
+        <a href="/rss.xml">rss ↗</a>
       </div>
     </aside>
   </section>
@@ -66,31 +57,9 @@ const jsonLd = {
   </section>
 
   <section class="home-section container">
-    <div class="section-head">
-      <h2>Selected projects</h2>
-      <a href="/projects/">All projects →</a>
-    </div>
-    <div class="project-teasers">
-      {featured.map((p, i) => (
-        <a class="teaser" href={p.url} target="_blank" rel="noopener noreferrer">
-          <div class="teaser-top mono"><span>{String(i + 1).padStart(2, '0')}</span><span>{p.category}</span></div>
-          <div class="teaser-body">
-            <div class="teaser-name mono">{p.name} <span aria-hidden="true">↗</span></div>
-            <p>{p.description}</p>
-          </div>
-          <div class="teaser-tags mono">{p.tags.slice(0, 3).map((t) => <span>#{t}</span>)}</div>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section class="home-section container">
     <div class="shelf">
-      <div>
-        <div class="eyebrow">SHELF</div>
-        <h2>Web 安全、CTF Writeup，<br />以及一些很小但有用的工具。</h2>
-      </div>
-      <div class="shelf-links mono">
+      <h2>Web 安全、CTF Writeup，<br />以及想到什么就写什么。</h2>
+      <div class="shelf-links">
         <a href="/archives/">Archive <span aria-hidden="true">→</span></a>
         <a href="/categories/">Categories <span aria-hidden="true">→</span></a>
         <a href="/tags/">Tags <span aria-hidden="true">→</span></a>
@@ -103,114 +72,119 @@ const jsonLd = {
 <style>
   .home-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
-    gap: 56px;
-    align-items: center;
-    padding: 72px 0 64px;
+    grid-template-columns: minmax(0, 1.45fr) minmax(250px, 0.55fr);
+    gap: 72px;
+    align-items: end;
+    padding: 84px 0 60px;
     border-bottom: 1px solid var(--border-color);
   }
   .hero-copy h1 {
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
     font-weight: 500;
-    line-height: 1.18;
-    letter-spacing: 0.005em;
-    margin: 18px 0 20px;
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+    margin: 0 0 24px;
   }
   .hero-copy h1 .soft { color: var(--text-secondary); }
   .hero-desc {
-    max-width: 540px;
+    max-width: 42em;
     color: var(--text-secondary);
     font-size: 1.02rem;
     line-height: 1.95;
-    margin: 0 0 28px;
+    text-wrap: pretty;
+    margin: 0 0 30px;
   }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .btn-primary {
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+    align-items: baseline;
+    font-family: var(--font-ui);
+    font-size: 0.86rem;
+  }
+  .hero-link {
     display: inline-flex;
-    align-items: center;
     gap: 8px;
-    padding: 9px 18px;
-    border-radius: 999px;
-    background: var(--text-primary);
-    color: var(--bg-primary);
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    transition: background 0.15s, transform 0.15s;
-  }
-  .btn-primary:hover { background: var(--accent-strong); transform: translateY(-1px); }
-  .btn-ghost {
-    padding: 9px 16px;
-    border-radius: 999px;
-    border: 1px solid var(--border-color);
-    color: var(--text-secondary);
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
+    align-items: center;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border-strong);
+    color: var(--text-primary);
     transition: color 0.15s, border-color 0.15s;
   }
-  .btn-ghost:hover { color: var(--accent-strong); border-color: var(--accent-primary); }
+  .hero-link:hover { color: var(--accent-primary); border-color: var(--accent-primary); }
+  .hero-link.muted { color: var(--text-secondary); }
 
-  .hero-aside { display: flex; justify-content: flex-end; }
-  .note-card {
-    position: relative;
-    width: min(100%, 320px);
-    padding: 22px;
+  .hero-aside {
+    padding-top: 22px;
+    border-top: 1px solid var(--border-strong);
+    font-family: var(--font-ui);
+  }
+  .author-line { display: flex; gap: 14px; align-items: center; }
+  .author-line img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
     border: 1px solid var(--border-color);
-    border-radius: 18px;
-    background: var(--bg-surface);
-    box-shadow: var(--shadow-soft);
-    transform: rotate(1.4deg);
+    background: var(--bg-secondary);
+    object-fit: cover;
   }
-  .note-card::before {
-    content: '';
-    position: absolute;
-    top: -9px;
-    left: 28px;
-    width: 62px;
-    height: 16px;
-    background: var(--accent-pink);
-    opacity: 0.75;
-    border-radius: 2px;
-    transform: rotate(-2.5deg);
+  .author-name { font-family: var(--font-display); font-size: 1.06rem; font-weight: 500; line-height: 1.4; }
+  .author-sub { font-size: 0.75rem; color: var(--text-secondary); letter-spacing: 0.04em; }
+  .hero-quote { margin: 22px 0 18px; color: var(--text-secondary); font-family: var(--font-body); font-size: 0.95rem; line-height: 1.8; }
+  .hero-stats {
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
   }
-  .note-head { display: flex; align-items: center; gap: 12px; }
-  .note-head img { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--border-color); background: var(--bg-secondary); object-fit: cover; }
-  .note-name { font-weight: 500; font-size: 1.02rem; }
-  .note-sub { font-size: 0.68rem; color: var(--text-secondary); letter-spacing: 0.06em; }
-  .note-quote { margin: 18px 0 16px; color: var(--text-secondary); font-size: 0.92rem; }
-  .note-stats { display: flex; gap: 14px; padding: 12px 0; border-top: 1px dashed var(--border-color); font-size: 0.72rem; color: var(--text-secondary); }
-  .note-stats b { color: var(--text-primary); font-weight: 600; }
-  .note-links { display: flex; gap: 14px; padding-top: 12px; border-top: 1px solid var(--border-color); font-size: 0.72rem; color: var(--accent-strong); }
-  .note-links a:hover { color: var(--accent-hover); }
+  .hero-links {
+    display: flex;
+    gap: 18px;
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.75rem;
+  }
+  .hero-links a { color: var(--accent-primary); transition: color 0.15s; }
+  .hero-links a:hover { color: var(--accent-hover); }
 
   .home-section { padding-top: 56px; }
-  .project-teasers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; border-top: 1px solid var(--border-color); padding-top: 6px; }
-  .teaser { display: flex; flex-direction: column; padding: 20px 0 4px; border-bottom: 0; transition: transform 0.2s; }
-  .teaser:hover { transform: translateY(-3px); }
-  .teaser-top { display: flex; justify-content: space-between; gap: 10px; font-size: 0.66rem; letter-spacing: 0.08em; color: var(--text-secondary); text-transform: uppercase; }
-  .teaser-name { font-size: 1.08rem; font-weight: 600; margin: 16px 0 8px; color: var(--text-primary); transition: color 0.15s; }
-  .teaser:hover .teaser-name { color: var(--accent-strong); }
-  .teaser-body p { margin: 0; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.7; }
-  .teaser-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; font-size: 0.68rem; color: var(--accent-strong); }
-
   .shelf {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 32px;
-    padding: 34px 0;
+    gap: 40px;
+    padding: 30px 0;
     border-top: 1px solid var(--border-color);
     border-bottom: 1px solid var(--border-color);
   }
-  .shelf h2 { font-size: 1.5rem; font-weight: 500; line-height: 1.5; margin: 10px 0 0; }
-  .shelf-links { display: grid; grid-template-columns: repeat(2, auto); gap: 8px 32px; font-size: 0.78rem; color: var(--text-secondary); }
-  .shelf-links a:hover { color: var(--accent-strong); }
+  .shelf h2 {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 500;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .shelf-links {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 6px 36px;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+  .shelf-links a { display: inline-flex; gap: 6px; padding: 2px 0; transition: color 0.15s; }
+  .shelf-links a:hover { color: var(--accent-primary); }
 
   @media (max-width: 900px) {
-    .home-hero { grid-template-columns: 1fr; gap: 40px; padding: 48px 0 44px; }
-    .hero-aside { justify-content: flex-start; }
-    .note-card { transform: none; }
-    .project-teasers { grid-template-columns: 1fr; gap: 0; }
-    .teaser { padding: 20px 0; border-bottom: 1px solid var(--border-color); }
-    .shelf { flex-direction: column; align-items: flex-start; }
+    .home-hero { grid-template-columns: 1fr; gap: 36px; padding: 52px 0 40px; }
+    .shelf { flex-direction: column; align-items: flex-start; gap: 20px; }
+  }
+  @media (max-width: 640px) {
+    .home-hero { padding: 36px 0 32px; }
+    .hero-actions { gap: 20px; }
   }
 </style>

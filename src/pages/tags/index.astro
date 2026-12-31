@@ -10,7 +10,6 @@ const max = Math.max(...tags.map((t) => t.posts.length), 1);
   <div class="container">
     <header class="page-hero">
       <div>
-        <div class="eyebrow">TAGS</div>
         <h1>Tags</h1>
       </div>
       <p class="hero-note">{tags.length} tags across {posts.length} notes. Tags are weighted by how often they appear.</p>
@@ -18,8 +17,8 @@ const max = Math.max(...tags.map((t) => t.posts.length), 1);
     <div class="tag-cloud">
       {tags.map((tag) => (
         <a class="tag-chip" href={tag.url} style={`--weight:${(0.8 + (tag.posts.length / max) * 0.7).toFixed(2)}`}>
-          <span class="hash">#</span>{tag.name}
-          <span class="count mono">{tag.posts.length}</span>
+          <span class="hash" aria-hidden="true">#</span>{tag.name}
+          <span class="count">{tag.posts.length}</span>
         </a>
       ))}
     </div>
@@ -27,19 +26,19 @@ const max = Math.max(...tags.map((t) => t.posts.length), 1);
 </BaseLayout>
 
 <style>
-  .tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; padding: 32px 0; }
+  .tag-cloud { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 30px; padding: 34px 0 8px; }
   .tag-chip {
     display: inline-flex;
     align-items: baseline;
-    gap: 5px;
-    padding: 7px 13px;
-    border: 1px solid var(--border-color);
-    border-radius: 999px;
-    background: var(--bg-surface);
-    font-size: calc(0.82rem * var(--weight));
-    transition: border-color 0.15s, color 0.15s, transform 0.15s;
+    gap: 4px;
+    padding: 2px 0;
+    font-family: var(--font-display);
+    font-size: calc(0.92rem * var(--weight));
+    color: var(--text-primary);
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
   }
-  .tag-chip:hover { border-color: var(--accent-primary); color: var(--accent-strong); transform: translateY(-1px); }
-  .hash { color: var(--accent-primary); font-family: var(--font-mono); }
-  .count { font-size: 0.62rem; color: var(--text-secondary); margin-left: 2px; }
+  .tag-chip:hover { color: var(--accent-primary); border-bottom-color: var(--accent-soft); }
+  .hash { color: var(--accent-primary); font-family: var(--font-mono); font-size: 0.78em; }
+  .count { font-family: var(--font-ui); font-size: 0.75rem; color: var(--text-secondary); margin-left: 3px; }
 </style>

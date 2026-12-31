@@ -14,7 +14,6 @@ export const GET: APIRoute = async () => {
     { loc: '/archives/' },
     { loc: '/categories/' },
     { loc: '/tags/' },
-    { loc: '/projects/' },
     { loc: '/about/' },
     { loc: '/links/' },
     ...posts.map((p) => ({ loc: postUrl(p), lastmod: postDate(p) })),

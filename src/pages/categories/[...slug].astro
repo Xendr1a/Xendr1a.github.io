@@ -30,30 +30,30 @@ const parent = node.path.length > 1
   <div class="container">
     <header class="page-hero">
       <div>
-        <div class="eyebrow">CATEGORY · {String(node.path.length).padStart(2, '0')}</div>
         <h1>{node.path[node.path.length - 1]}</h1>
-        <nav class="crumb mono" aria-label="分类路径">
+        <nav class="crumb" aria-label="分类路径">
           <a href="/categories/">Categories</a>
           {node.path.slice(0, -1).map((seg, i) => (
             <>
-              <span>/</span>
+              <span aria-hidden="true">/</span>
               <a href={`/categories/${node.path.slice(0, i + 1).map(slugify).join('/')}/`}>{seg}</a>
             </>
           ))}
-          {parent && <><span>/</span><span class="current">{node.name}</span></>}
+          {parent && <><span aria-hidden="true">/</span><span class="current">{node.name}</span></>}
         </nav>
       </div>
       <p class="hero-note">{posts.length} notes filed under this category.</p>
     </header>
     <div class="list-wrap">
-      <PostList posts={posts} compact />
+      <PostList posts={posts} compact headingLevel={2} />
     </div>
   </div>
 </BaseLayout>
 
 <style>
-  .crumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.74rem; color: var(--text-secondary); margin-top: 16px; }
-  .crumb a:hover { color: var(--accent-strong); }
+  .crumb { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--font-ui); font-size: 0.75rem; color: var(--text-secondary); margin-top: 16px; }
+  .crumb a { transition: color 0.15s; }
+  .crumb a:hover { color: var(--accent-primary); }
   .crumb .current { color: var(--text-primary); }
   .list-wrap { padding-top: 18px; }
 </style>

@@ -10,7 +10,6 @@ const total = (nodes: CategoryNode[]): number => nodes.reduce((n, c) => n + 1 + 
   <div class="container">
     <header class="page-hero">
       <div>
-        <div class="eyebrow">CATEGORIES</div>
         <h1>Categories</h1>
       </div>
       <p class="hero-note">Topics collected across {posts.length} notes — CTF writeups, CVE reproductions, and web fundamentals.</p>
@@ -20,7 +19,7 @@ const total = (nodes: CategoryNode[]): number => nodes.reduce((n, c) => n + 1 + 
         <section class="cat-group">
           <a class="cat-parent" href={node.url}>
             <span class="cat-name">{node.name}</span>
-            <span class="cat-count mono">{node.posts.length}</span>
+            <span class="cat-count">{node.posts.length}</span>
           </a>
           {node.children.length > 0 && (
             <ul class="cat-children">
@@ -28,7 +27,7 @@ const total = (nodes: CategoryNode[]): number => nodes.reduce((n, c) => n + 1 + 
                 <li>
                   <a href={child.url}>
                     <span>{child.name}</span>
-                    <span class="mono">{child.posts.length}</span>
+                    <span class="count">{child.posts.length}</span>
                   </a>
                 </li>
               ))}
@@ -37,21 +36,32 @@ const total = (nodes: CategoryNode[]): number => nodes.reduce((n, c) => n + 1 + 
         </section>
       ))}
     </div>
-    <p class="total mono">{total(tree)} categories · {posts.length} notes</p>
+    <p class="total">{total(tree)} categories · {posts.length} notes</p>
   </div>
 </BaseLayout>
 
 <style>
-  .cat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; padding-top: 12px; }
-  .cat-group { padding: 24px 0; border-bottom: 1px solid var(--border-color); }
+  .cat-grid { columns: 2; column-gap: 56px; padding-top: 6px; }
+  .cat-group { break-inside: avoid; padding: 22px 0 18px; border-bottom: 1px solid var(--border-color); }
   .cat-parent { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .cat-parent:hover .cat-name { color: var(--accent-strong); }
-  .cat-name { font-size: 1.22rem; font-weight: 500; transition: color 0.15s; }
-  .cat-count { font-size: 0.72rem; color: var(--text-secondary); }
-  .cat-children { list-style: none; margin: 12px 0 0; padding: 0 0 0 12px; border-left: 1px solid var(--border-color); }
-  .cat-children li a { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; font-size: 0.85rem; color: var(--text-secondary); transition: color 0.15s, padding 0.15s; }
-  .cat-children li a:hover { color: var(--accent-strong); padding-left: 4px; }
-  .cat-children .mono { font-size: 0.68rem; }
-  .total { color: var(--text-secondary); font-size: 0.7rem; padding: 20px 0; margin: 0; }
-  @media (max-width: 760px) { .cat-grid { grid-template-columns: 1fr; } }
+  .cat-parent:hover .cat-name { color: var(--accent-primary); }
+  .cat-name { font-family: var(--font-display); font-size: 1.24rem; font-weight: 500; transition: color 0.15s; }
+  .cat-count { font-family: var(--font-ui); font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+  .cat-children { list-style: none; margin: 12px 0 0; padding: 0; }
+  .cat-children li { border-top: 1px solid var(--border-color); }
+  .cat-children li:first-child { border-top: 0; }
+  .cat-children li a {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    transition: color 0.15s;
+  }
+  .cat-children li a:hover { color: var(--accent-primary); }
+  .cat-children .count { font-family: var(--font-mono); font-size: 0.75rem; }
+  .total { font-family: var(--font-ui); color: var(--text-secondary); font-size: 0.75rem; padding: 22px 0; margin: 0; }
+  @media (max-width: 760px) { .cat-grid { columns: 1; } }
 </style>

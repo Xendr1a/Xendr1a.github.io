@@ -5,7 +5,7 @@ const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3)
 ---
 {items.length > 0 && (
   <aside class="toc" aria-label="目录">
-    <div class="toc-title mono">CONTENTS</div>
+    <div class="toc-title mono">Contents</div>
     <nav>
       <ul>
         {items.map((h) => (
@@ -19,21 +19,21 @@ const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3)
 )}
 
 <style>
-  .toc { position: sticky; top: 108px; font-size: 0.82rem; max-height: calc(100vh - 140px); overflow-y: auto; padding-right: 6px; }
-  .toc-title { font-size: 0.65rem; letter-spacing: 0.16em; color: var(--text-secondary); margin-bottom: 12px; }
+  .toc { position: sticky; top: 98px; font-family: var(--font-ui); font-size: 0.8rem; max-height: calc(100vh - 130px); overflow-y: auto; padding-right: 6px; }
+  .toc-title { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 10px; }
   .toc ul { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--border-color); }
   .toc-item a {
     display: block;
-    padding: 4px 0 4px 12px;
+    padding: 5px 0 5px 12px;
     margin-left: -1px;
     border-left: 2px solid transparent;
     color: var(--text-secondary);
-    line-height: 1.5;
+    line-height: 1.55;
     transition: color 0.15s, border-color 0.15s;
   }
   .toc-item a:hover { color: var(--text-primary); }
-  .toc-item a.active { color: var(--accent-strong); border-left-color: var(--accent-primary); }
-  .toc-item.depth-3 a { padding-left: 24px; font-size: 0.78rem; }
+  .toc-item a.active { color: var(--accent-primary); border-left-color: var(--accent-primary); }
+  .toc-item.depth-3 a { padding-left: 22px; font-size: 0.76rem; }
   .toc::-webkit-scrollbar { width: 4px; }
-  .toc::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+  .toc::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; border: 0; }
 </style>
