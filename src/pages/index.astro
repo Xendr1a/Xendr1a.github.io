@@ -21,7 +21,7 @@ const jsonLd = {
 <BaseLayout jsonLd={jsonLd}>
   <section class="home-hero container">
     <div class="hero-copy">
-      <h1>记下做的题，<br /><span class="soft">也记下为什么。</span></h1>
+      <h1>还要拐几个弯<br /><span class="soft">才能到呢</span></h1>
       <p class="hero-desc">
         {site.description}做完题后留下的记录、踩过的坑，和一些想到什么写什么的东西。
       </p>
@@ -38,7 +38,6 @@ const jsonLd = {
           <div class="author-sub">notes &amp; writeups</div>
         </div>
       </div>
-      <p class="hero-quote">“还要拐几个弯才能到呢”</p>
       <p class="hero-stats">{posts.length} notes · {tags.length} tags · {categories.length} categories</p>
       <div class="hero-links">
         <a href={site.github} target="_blank" rel="noopener noreferrer">github ↗</a>
@@ -131,9 +130,8 @@ const jsonLd = {
   }
   .author-name { font-family: var(--font-display); font-size: 1.06rem; font-weight: 500; line-height: 1.4; }
   .author-sub { font-size: 0.75rem; color: var(--text-secondary); letter-spacing: 0.04em; }
-  .hero-quote { margin: 22px 0 18px; color: var(--text-secondary); font-family: var(--font-body); font-size: 0.95rem; line-height: 1.8; }
   .hero-stats {
-    margin: 0;
+    margin: 18px 0 0;
     padding-top: 14px;
     border-top: 1px solid var(--border-color);
     font-size: 0.75rem;
