@@ -1,33 +1,33 @@
 #!/usr/bin/env python3
-"""Hexo 写作流水线：idea / new / preview / publish。
+"""写作流水线：idea / new / preview / publish。
 
-真源是 ``source`` 分支的 ``source/_posts/*.md``。博客园由 GitHub Actions
+真源是 ``source`` 分支的 ``src/content/posts/*.md``。博客园由 GitHub Actions
 单向同步（push 到 source 触发），本工具不直接调用博客园接口。
 
 用法::
 
     python3 tools/blog.py idea "一句话灵感"
     python3 tools/blog.py new ["文章标题"]
-    python3 tools/blog.py preview [--port 4000] [-- <hexo server 参数>]
+    python3 tools/blog.py preview [--port 4000] [-- <astro dev 参数>]
     python3 tools/blog.py publish [-m "提交说明"] [--branch source] [--dry-run]
     python3 tools/blog.py --help
 
 ``idea``
-    把一条灵感按 ``YYYY-MM-DD 内容`` 追加到 ``source/_ideas.md``。文件名以下划线
-    开头，Hexo 不会把它渲染成页面。
+    把一条灵感按 ``YYYY-MM-DD 内容`` 追加到 ``src/_ideas.md``。文件名以下划线
+    开头，Astro 不会把它渲染成页面。
 
 ``new``
-    在 ``source/_posts/`` 创建 ``<标题>.md``，front-matter 字段与现有文章一致
+    在 ``src/content/posts/`` 创建 ``<标题>.md``，front-matter 字段与现有文章一致
     （title/date/author/categories/tags/description/toc），正文给出最小骨架。
     标题里的空白转成 ``-``，非法文件名字符被删除；同名文件已存在时追加
-    ``-2``、``-3``，绝不覆盖。省略标题时列出 ``source/_ideas.md`` 的条目供选择，
+    ``-2``、``-3``，绝不覆盖。省略标题时列出 ``src/_ideas.md`` 的条目供选择，
     选中后建草稿并把该条从清单移除。
 
 ``preview``
-    调用本地 ``node_modules/.bin/hexo server`` 起预览；先 ``npm install``。
+    调用本地 ``node_modules/.bin/astro dev`` 起预览；先 ``npm install``。
 
 ``publish``
-    只提交 ``source/_posts`` 与 ``source/img`` 的改动，然后推送到 ``--branch``
+    只提交 ``src/content/posts`` 与 ``public/img`` 的改动，然后推送到 ``--branch``
     指定的远端分支（默认 ``source``）。当前分支必须与目标分支同名，否则拒绝，
     避免把别的分支内容推上 source。``--dry-run`` 只打印计划，``--no-push`` 只提交。
 
@@ -45,10 +45,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-POSTS_DIR = ROOT / "source" / "_posts"
-IDEAS_FILE = ROOT / "source" / "_ideas.md"
-PUBLISH_PATHS = ("source/_posts", "source/img")
-HEXO_BIN = ROOT / "node_modules" / ".bin" / "hexo"
+POSTS_DIR = ROOT / "src" / "content" / "posts"
+IDEAS_FILE = ROOT / "src" / "_ideas.md"
+PUBLISH_PATHS = ("src/content/posts", "public/img")
+ASTRO_BIN = ROOT / "node_modules" / ".bin" / "astro"
 
 ILLEGAL_FILENAME = re.compile(r'[\\/:*?"<>|\x00-\x1f\x7f]')
 IDEA_LINE = re.compile(r"^(\d{4}-\d{2}-\d{2})\s+(\S.*)$")
@@ -182,7 +182,7 @@ def select_idea() -> tuple[int, str] | None:
 def remove_idea_line(index: int) -> None:
     lines = IDEAS_FILE.read_text(encoding="utf-8").splitlines(keepends=True)
     if not 0 <= index < len(lines):
-        raise BlogError("灵感清单在创建草稿后发生变化，请检查 source/_ideas.md")
+        raise BlogError("灵感清单在创建草稿后发生变化，请检查 src/_ideas.md")
     del lines[index]
     with IDEAS_FILE.open("w", encoding="utf-8", newline="\n") as fh:
         fh.write("".join(lines))
@@ -230,16 +230,16 @@ def cmd_new(args: argparse.Namespace) -> int:
     return 0
 
 
-def script_hexo() -> Path:
-    if not HEXO_BIN.exists():
-        raise BlogError("未找到 node_modules/.bin/hexo，请先在仓库根目录执行 npm install")
-    return HEXO_BIN
+def script_astro() -> Path:
+    if not ASTRO_BIN.exists():
+        raise BlogError("未找到 node_modules/.bin/astro，请先在仓库根目录执行 npm install")
+    return ASTRO_BIN
 
 
 def cmd_preview(args: argparse.Namespace) -> int:
-    hexo = script_hexo()
-    cmd = [str(hexo), "server", "--port", str(args.port), *args.hexo_args]
-    print(f"Hexo 预览：http://localhost:{args.port}/  （Ctrl-C 退出）", flush=True)
+    astro = script_astro()
+    cmd = [str(astro), "dev", "--port", str(args.port), *args.astro_args]
+    print(f"Astro 预览：http://localhost:{args.port}/  （Ctrl-C 退出）", flush=True)
     try:
         proc = subprocess.run(cmd, cwd=ROOT)
     except KeyboardInterrupt:
@@ -350,7 +350,7 @@ def cmd_publish(args: argparse.Namespace) -> int:
     articles = [
         ROOT / path
         for path in changed
-        if path.startswith("source/_posts/") and path.endswith(".md") and (ROOT / path).is_file()
+        if path.startswith("src/content/posts/") and path.endswith(".md") and (ROOT / path).is_file()
     ]
     for path in articles:
         validate_article(path)
@@ -388,7 +388,7 @@ def cmd_publish(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="blog.py",
-        description="Hexo 写作流水线：idea / new / preview / publish",
+        description="写作流水线：idea / new / preview / publish",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
             "示例：\n"
@@ -402,25 +402,25 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", metavar="{idea,new,preview,publish}")
     sub.required = True
 
-    p_idea = sub.add_parser("idea", help="记录一条灵感", description="记录一条灵感到 source/_ideas.md")
+    p_idea = sub.add_parser("idea", help="记录一条灵感", description="记录一条灵感到 src/_ideas.md")
     p_idea.add_argument("text", nargs="*", metavar="内容", help="灵感内容（可含空格）")
     p_idea.set_defaults(func=cmd_idea)
 
     p_new = sub.add_parser(
         "new",
         help="创建草稿",
-        description="创建草稿；省略标题时从 source/_ideas.md 选一条",
+        description="创建草稿；省略标题时从 src/_ideas.md 选一条",
     )
     p_new.add_argument("title", nargs="*", metavar="标题", help="文章标题（可含空格）；省略则从灵感清单选择")
     p_new.set_defaults(func=cmd_new)
 
-    p_preview = sub.add_parser("preview", help="启动 Hexo 本地预览", description="启动 Hexo 本地预览")
+    p_preview = sub.add_parser("preview", help="启动 Astro 本地预览", description="启动 Astro 本地预览")
     p_preview.add_argument("-p", "--port", type=int, default=4000, help="端口，默认 4000")
     p_preview.add_argument(
-        "hexo_args",
+        "astro_args",
         nargs=argparse.REMAINDER,
         metavar="-- 额外参数",
-        help="原样传给 hexo server，例如 -- --draft",
+        help="原样传给 astro dev，原样传给 astro dev",
     )
     p_preview.set_defaults(func=cmd_preview)
 
@@ -438,8 +438,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    if args.command == "preview" and args.hexo_args and args.hexo_args[0] == "--":
-        args.hexo_args = args.hexo_args[1:]
+    if args.command == "preview" and args.astro_args and args.astro_args[0] == "--":
+        args.astro_args = args.astro_args[1:]
     try:
         return int(args.func(args))
     except BlogError as exc:

@@ -1,0 +1,70 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="footer-inner container">
+    <div class="footer-brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <div class="footer-name">{site.title}</div>
+        <div class="footer-sub">{site.subtitle}</div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="/archives/">Archive</a>
+      <a href="/categories/">Categories</a>
+      <a href="/tags/">Tags</a>
+      <a href="/links/">Links</a>
+      <a href="/rss.xml">RSS</a>
+      <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <span>© {year} {site.author} · 还要拐几个弯才能到呢</span>
+    <span class="mono">Editorial Notebook × Retro Technical × Lavender Mist</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 96px;
+    padding: 36px 0 28px;
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+  }
+  .footer-inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .footer-brand { display: flex; gap: 12px; align-items: flex-start; }
+  .brand-dot {
+    width: 10px; height: 10px; margin-top: 8px;
+    border-radius: 50%;
+    background: var(--text-primary);
+    box-shadow: 0 0 0 4px var(--accent-pink);
+  }
+  .footer-name { font-family: var(--font-mono); font-weight: 600; }
+  .footer-sub { color: var(--text-secondary); font-size: 0.88rem; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); }
+  .footer-links a { transition: color 0.15s; }
+  .footer-links a:hover { color: var(--accent-strong); }
+  .footer-bottom {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+  }
+  @media (max-width: 640px) {
+    .site-footer { margin-top: 64px; }
+    .footer-bottom { flex-direction: column; }
+  }
+</style>

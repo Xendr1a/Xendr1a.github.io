@@ -1,0 +1,168 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Toc from '../../../../components/Toc.astro';
+import { getSortedPosts, postUrl, postDate, formatDate, readingTime, slugify, type Post } from '../../../../lib/content';
+import { site } from '../../../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts();
+  return posts.map((post) => {
+    const [year, month, day] = post.data.date.slice(0, 10).split('-');
+    return {
+      params: { year, month, day, slug: post.id },
+      props: { postId: post.id },
+    };
+  });
+}
+
+const { postId } = Astro.props;
+const posts = await getSortedPosts();
+const post = posts.find((p) => p.id === postId) as Post;
+const idx = posts.findIndex((p) => p.id === postId);
+const newer = idx > 0 ? posts[idx - 1] : null;
+const older = idx < posts.length - 1 ? posts[idx + 1] : null;
+
+const { Content, headings } = await render(post);
+const dateRaw = post.data.date;
+const dateIso = dateRaw.includes('T') ? dateRaw : `${dateRaw.replace(' ', 'T')}+08:00`;
+const tags = post.data.tags ?? [];
+const categories = post.data.categories ?? [];
+const catLinks = categories.map((c, i) => ({
+  name: c,
+  url: `/categories/${categories.slice(0, i + 1).map(slugify).join('/')}/`,
+}));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: dateIso,
+  dateModified: dateIso,
+  author: { '@type': 'Person', name: post.data.author, url: site.github },
+  publisher: { '@type': 'Person', name: site.author },
+  mainEntityOfPage: new URL(postUrl(post), Astro.site).href,
+  keywords: tags.join(', '),
+};
+---
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+  publishedTime={dateIso}
+  tags={tags}
+  jsonLd={jsonLd}
+>
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+
+  <div class="container post-shell">
+    <header class="post-header">
+      <nav class="post-crumb mono" aria-label="面包屑">
+        <a href="/blog/">← Writing notes</a>
+        <span>/</span>
+        <time datetime={postDate(post)}>{formatDate(postDate(post))}</time>
+      </nav>
+      <h1>{post.data.title}</h1>
+      {post.data.description && <p class="post-lead">{post.data.description}</p>}
+      <div class="post-meta">
+        <div class="meta-group mono">
+          <time datetime={dateIso}>{formatDate(postDate(post))}</time>
+          <span class="sep">·</span>
+          <span>{readingTime(post)} min read</span>
+          <span class="sep">·</span>
+          <span>{post.data.author}</span>
+        </div>
+        <div class="meta-links">
+          {catLinks.map((c) => <a class="cat-chip mono" href={c.url}>{c.name}</a>)}
+          {tags.map((t) => <a class="tag-pill" href={`/tags/${slugify(t)}/`}>#{t}</a>)}
+        </div>
+      </div>
+    </header>
+
+    <div class="post-layout">
+      <article class="prose post-article" id="post-article">
+        <Content />
+      </article>
+      {post.data.toc && <Toc headings={headings} />}
+    </div>
+
+    <nav class="post-nav" aria-label="上下篇">
+      {newer ? (
+        <a class="nav-card newer" href={postUrl(newer)}>
+          <span class="nav-label mono">← NEWER</span>
+          <span class="nav-title">{newer.data.title}</span>
+        </a>
+      ) : <span></span>}
+      {older ? (
+        <a class="nav-card older" href={postUrl(older)}>
+          <span class="nav-label mono">OLDER →</span>
+          <span class="nav-title">{older.data.title}</span>
+        </a>
+      ) : <span></span>}
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+  .reading-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 120; background: transparent; pointer-events: none; }
+  .reading-progress span { display: block; height: 100%; width: 0; background: var(--accent-primary); transition: width 0.08s linear; }
+  .post-shell { padding-top: 26px; }
+  .post-header { padding: 34px 0 30px; border-bottom: 1px solid var(--border-color); max-width: 880px; }
+  .post-crumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.72rem; color: var(--text-secondary); margin-bottom: 22px; }
+  .post-crumb a:hover { color: var(--accent-strong); }
+  .post-header h1 {
+    font-size: clamp(1.85rem, 4.2vw, 3rem);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.005em;
+    margin: 0 0 16px;
+  }
+  .post-lead { color: var(--text-secondary); font-size: 1.02rem; line-height: 1.85; margin: 0 0 22px; max-width: 720px; }
+  .post-meta { display: flex; flex-direction: column; gap: 12px; }
+  .meta-group { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.72rem; color: var(--text-secondary); }
+  .meta-group .sep { opacity: 0.5; }
+  .meta-links { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .cat-chip {
+    display: inline-flex;
+    font-size: 0.7rem;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--accent-primary);
+    color: var(--accent-strong);
+    transition: background 0.15s, color 0.15s;
+  }
+  .cat-chip:hover { background: var(--bg-secondary); color: var(--accent-hover); }
+  .post-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) 200px;
+    gap: 56px;
+    justify-content: space-between;
+    align-items: start;
+    padding: 40px 0 10px;
+  }
+  .post-article { min-width: 0; }
+  .post-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 56px;
+    padding-top: 26px;
+    border-top: 1px solid var(--border-color);
+  }
+  .nav-card { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg-surface); transition: border-color 0.15s, transform 0.15s; }
+  .nav-card:hover { border-color: var(--accent-primary); transform: translateY(-2px); }
+  .nav-card.older { text-align: right; align-items: flex-end; }
+  .nav-label { font-size: 0.66rem; letter-spacing: 0.12em; color: var(--text-secondary); }
+  .nav-title { font-size: 0.96rem; line-height: 1.5; font-weight: 500; }
+  @media (max-width: 980px) {
+    .post-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .post-layout :global(.toc) { position: static; order: 2; max-height: none; border-top: 1px solid var(--border-color); padding-top: 18px; width: 100%; }
+  }
+  @media (max-width: 640px) {
+    .post-header { padding: 26px 0 22px; }
+    .post-layout { padding-top: 26px; }
+    .post-nav { grid-template-columns: 1fr; }
+    .nav-card.older { align-items: flex-start; text-align: left; }
+  }
+</style>

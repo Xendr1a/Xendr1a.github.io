@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getSortedPosts, getTagList, type Post } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts();
+  const tags = getTagList(posts);
+  return tags.map((tag) => ({
+    params: { tag: tag.slug },
+    props: { name: tag.name, url: tag.url, postIds: tag.posts.map((p) => p.id), count: tag.posts.length },
+  }));
+}
+
+const { name, postIds, count } = Astro.props;
+const allPosts = await getSortedPosts();
+const posts: Post[] = allPosts.filter((p) => postIds.includes(p.id));
+---
+<BaseLayout title={`#${name}`} description={`标签 #${name} 下的全部文章，共 ${count} 篇。`}>
+  <div class="container">
+    <header class="page-hero">
+      <div>
+        <div class="eyebrow">TAG</div>
+        <h1><span class="hash">#</span>{name}</h1>
+        <nav class="crumb mono" aria-label="标签路径"><a href="/tags/">Tags</a><span>/</span><span class="current">{name}</span></nav>
+      </div>
+      <p class="hero-note">{count} notes tagged with #{name}.</p>
+    </header>
+    <div class="list-wrap">
+      <PostList posts={posts} compact />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .hash { color: var(--accent-primary); font-family: var(--font-mono); font-weight: 400; }
+  .crumb { display: flex; gap: 8px; font-size: 0.74rem; color: var(--text-secondary); margin-top: 16px; }
+  .crumb a:hover { color: var(--accent-strong); }
+  .crumb .current { color: var(--text-primary); }
+  .list-wrap { padding-top: 18px; }
+</style>

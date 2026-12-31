@@ -1,9 +1,9 @@
 .DS_Store
 Thumbs.db
-db.json
 *.log
 node_modules/
-public/
+dist/
+.astro/
 .deploy*/
-_multiconfig.yml
 tools/cnblogs/reconcile-report.md
+__pycache__/

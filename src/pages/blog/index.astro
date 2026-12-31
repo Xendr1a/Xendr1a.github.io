@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getSortedPosts, groupByYear } from '../../lib/content';
+
+const posts = await getSortedPosts();
+const grouped = groupByYear(posts);
+let offset = 0;
+---
+<BaseLayout title="Writing notes" description="Xendr1a 的全部技术笔记与 CTF Writeup：按年份整理的编辑式归档。">
+  <div class="container">
+    <header class="page-hero">
+      <div>
+        <div class="eyebrow">NOTEBOOK ARCHIVE</div>
+        <h1>Writing notes</h1>
+      </div>
+      <p class="hero-note">Loose pages, technical margins, and small notes gathered into a readable stack.</p>
+    </header>
+
+    <div class="blog-tools mono">
+      <span>{posts.length} notes · {grouped.length} years</span>
+      <div class="blog-tools-links">
+        <a href="/archives/">Archive</a>
+        <a href="/tags/">Tags</a>
+        <a href="/categories/">Categories</a>
+        <a href="/rss.xml">RSS</a>
+      </div>
+    </div>
+
+    {grouped.map(({ year, posts: yearPosts }) => {
+      const start = offset;
+      offset += yearPosts.length;
+      return (
+        <section class="year-block">
+          <div class="year-label mono">
+            <span class="year">{year}</span>
+            <span class="year-count">{yearPosts.length} notes</span>
+          </div>
+          <div class="year-list">
+            <PostList posts={yearPosts} startIndex={start} compact />
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<style>
+  .blog-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 18px 0;
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+  }
+  .blog-tools-links { display: flex; gap: 18px; }
+  .blog-tools-links a:hover { color: var(--accent-strong); }
+  .year-block {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr);
+    gap: 24px;
+    padding: 26px 0 10px;
+    border-top: 1px solid var(--border-color);
+  }
+  .year-label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 26px;
+    position: sticky;
+    top: 104px;
+    align-self: start;
+  }
+  .year { font-size: 1.1rem; color: var(--text-primary); letter-spacing: 0.04em; }
+  .year-count { font-size: 0.68rem; color: var(--text-secondary); }
+  @media (max-width: 760px) {
+    .year-block { grid-template-columns: 1fr; gap: 0; padding-top: 18px; }
+    .year-label { position: static; flex-direction: row; align-items: baseline; gap: 10px; padding: 8px 0 2px; }
+  }
+</style>
