@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xendr1a.github.io/sitemap.xml

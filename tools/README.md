@@ -1,6 +1,6 @@
 # tools
 
-辅助脚本，不属于 Hexo 站点配置。
+辅助脚本，不属于 Astro 站点配置。
 
 | 工具 | 作用 |
 | --- | --- |
@@ -9,20 +9,20 @@
 
 ## 写作流水线 `blog.py`
 
-只依赖 Python 3 标准库；`preview` 需要仓库根目录已执行 `npm install`。
+只依赖 Python 3 标准库；`preview` 使用 `npm run dev`（Astro），需要仓库根目录已执行 `npm install`。
 
 ```sh
-# 0. 随手记一条灵感：source/_ideas.md
+# 0. 随手记一条灵感：src/_ideas.md
 python3 tools/blog.py idea "某道题可以写"
 
-# 1. 新建草稿：source/_posts/<标题>.md
+# 1. 新建草稿：src/content/posts/<标题>.md
 python3 tools/blog.py new                    # 列出灵感，按编号选一条后建草稿
 python3 tools/blog.py new "NEPCTF 2026 Web 题解"
 
 # 2. 本地预览 http://localhost:4000/
 python3 tools/blog.py preview
 python3 tools/blog.py preview --port 4001
-python3 tools/blog.py preview -- --log       # 额外参数原样传给 hexo server
+python3 tools/blog.py preview -- --host 0.0.0.0  # 额外参数原样传给 astro dev
 
 # 3. 提交并推送
 python3 tools/blog.py publish                # 默认提交说明取文章标题
@@ -49,13 +49,13 @@ toc: true
 不会覆盖。`date` 取当前时间（Asia/Shanghai）；文章排序由 front-matter 的 `date`
 决定，文件名不带日期前缀。
 
-`idea` 把内容按 `YYYY-MM-DD 内容` 一行写入 `source/_ideas.md`，文件名以下划线开头，
-Hexo 不会渲染成页面。`new` 不带标题时列出该文件的全部条目，输入编号选择；选中后
+`idea` 把内容按 `YYYY-MM-DD 内容` 一行写入 `src/_ideas.md`，文件名以下划线开头，
+Astro 不会把 `src/_ideas.md` 渲染成页面。`new` 不带标题时列出该文件的全部条目，输入编号选择；选中后
 按该句生成草稿，并把这一条从 `_ideas.md` 删除。直接回车则取消，不改动任何文件。
 
 `publish` 的行为与边界：
 
-- 只 `git add` / `commit` `source/_posts` 与 `source/img`，不会带上其他改动。
+- 只 `git add` / `commit` `src/content/posts` 与 `public/img`，不会带上其他改动。
 - 当前分支必须与 `--branch`（默认 `source`）一致，否则中止；它不会把功能分支内容
   直接推上 source。
 - 提交前检查改动文章的 front-matter 必须有 `title` 和 `date`，缺失则中止。

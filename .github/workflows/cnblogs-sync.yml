@@ -3,8 +3,8 @@ on:
   push:
     branches: [source]
     paths:
-      - 'source/_posts/**'
-      - 'source/img/**'
+      - 'src/content/posts/**'
+      - 'public/img/**'
   workflow_dispatch:
 
 permissions:

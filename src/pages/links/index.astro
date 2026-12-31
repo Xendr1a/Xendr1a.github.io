@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+
+const links = [
+  { title: 'GitHub', desc: 'Xendr1a — 代码、工具与博客源码', url: site.github, tag: 'code' },
+  { title: '博客园', desc: 'Xendria — 题解同步更新', url: site.cnblogs, tag: 'mirror' },
+  { title: 'RSS', desc: '订阅本站全部文章更新', url: '/rss.xml', tag: 'feed' },
+  { title: 'Fluid 主题', desc: '原 Hexo 站点使用的主题，留作纪念', url: 'https://fluid.ist/', tag: 'friends' },
+];
+---
+<BaseLayout title="Links" description="Xendr1a 的常用链接与友链。">
+  <div class="container">
+    <header class="page-hero">
+      <div>
+        <div class="eyebrow">LINKS</div>
+        <h1>Links</h1>
+      </div>
+      <p class="hero-note">Places I visit, mirrors of this notebook, and things worth keeping.</p>
+    </header>
+    <div class="links-list">
+      {links.map((l) => (
+        <a class="link-row" href={l.url} target={l.url.startsWith('http') ? '_blank' : undefined} rel={l.url.startsWith('http') ? 'noopener noreferrer' : undefined}>
+          <div>
+            <div class="link-title">{l.title}</div>
+            <div class="link-desc">{l.desc}</div>
+          </div>
+          <span class="tag-pill mono">{l.tag}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .links-list { border-top: 1px solid var(--border-color); margin-top: 10px; }
+  .link-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 22px 6px; border-bottom: 1px solid var(--border-color); transition: background 0.15s, padding 0.15s; }
+  .link-row:hover { background: var(--bg-secondary); padding-left: 14px; }
+  .link-title { font-size: 1.08rem; font-weight: 500; }
+  .link-desc { color: var(--text-secondary); font-size: 0.86rem; margin-top: 2px; }
+</style>

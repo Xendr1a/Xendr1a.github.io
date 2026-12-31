@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="404" description="页面不存在" noindex>
+  <div class="container not-found">
+    <div class="eyebrow">404 · LOST NOTE</div>
+    <h1>这一页好像被夹丢了。</h1>
+    <p>链接可能已经变动，或者它从来没有被写下来。</p>
+    <div class="actions mono">
+      <a class="btn" href="/">回到首页 →</a>
+      <a class="ghost" href="/blog/">浏览全部笔记</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found { padding: 110px 0 80px; max-width: 640px; }
+  .not-found h1 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 500; line-height: 1.3; margin: 16px 0 12px; }
+  .not-found p { color: var(--text-secondary); margin: 0 0 26px; }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 0.8rem; }
+  .btn { padding: 8px 16px; border-radius: 999px; background: var(--text-primary); color: var(--bg-primary); }
+  .ghost { color: var(--text-secondary); border-bottom: 1px solid var(--border-color); }
+</style>

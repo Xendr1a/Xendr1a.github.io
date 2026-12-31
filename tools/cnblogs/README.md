@@ -1,6 +1,6 @@
 # 博客园单向同步工具
 
-把本仓库 `source/_posts/*.md` 推送到博客园 <https://www.cnblogs.com/Xendria> 的
+把本仓库 `src/content/posts/*.md` 推送到博客园 <https://www.cnblogs.com/Xendria> 的
 MetaWeblog 接口。只用 Python 3 标准库（`xmlrpc.client`），不需要 `npm install`。
 
 **单向**：本地 Markdown 是唯一真源，永远不读回博客园正文再改写。原因是 Markdown

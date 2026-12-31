@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects } from '../../data/projects';
+
+const groups = [...new Set(projects.flatMap((p) => p.category.split(' · ')))];
+---
+<BaseLayout title="Projects" description="Xendr1a 的个人项目：CTF 工具、Linux 桌面配置、终端小工具与系统实验。">
+  <div class="container">
+    <header class="page-hero">
+      <div>
+        <div class="eyebrow">PROJECTS</div>
+        <h1>Things I build</h1>
+      </div>
+      <p class="hero-note">Small tools for CTF, Linux desktops and the terminal — built to scratch an itch, kept when they stick.</p>
+    </header>
+
+    <div class="filter-note mono">
+      <span>{projects.length} projects</span>
+      <span>{groups.join(' · ')}</span>
+    </div>
+
+    <div class="project-list">
+      {projects.map((p, i) => (
+        <article class="project-row">
+          <div class="project-index mono">{String(i + 1).padStart(2, '0')}</div>
+          <div class="project-info">
+            <div class="project-cat mono">{p.category}</div>
+            <h2><a href={p.url} target="_blank" rel="noopener noreferrer">{p.name} <span aria-hidden="true">↗</span></a></h2>
+            <p>{p.description}</p>
+            <div class="project-tags">{p.tags.map((t) => <span class="tag-pill">{t}</span>)}</div>
+            <a class="project-link mono" href={p.url} target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+          </div>
+          <div class="project-preview" aria-hidden="true">
+            <div class="preview-bar"><span></span><span></span><span></span></div>
+            <div class="preview-body mono">
+              <span class="preview-prompt">~</span>
+              <span class="preview-title">{p.preview}</span>
+              <span class="preview-cursor">_</span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .filter-note { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.7rem; color: var(--text-secondary); padding: 18px 0 4px; }
+  .project-list { border-top: 1px solid var(--border-color); }
+  .project-row {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 260px;
+    gap: 28px;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--border-color);
+    align-items: start;
+  }
+  .project-index { font-size: 0.72rem; color: var(--text-secondary); padding-top: 4px; }
+  .project-cat { font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .project-info h2 { margin: 8px 0 8px; font-family: var(--font-mono); font-size: 1.32rem; font-weight: 600; }
+  .project-info h2 a { transition: color 0.15s; }
+  .project-info h2 a:hover { color: var(--accent-strong); }
+  .project-info p { margin: 0 0 14px; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.75; max-width: 620px; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .project-link { font-size: 0.72rem; color: var(--accent-strong); }
+  .project-link:hover { color: var(--accent-hover); }
+  .project-preview {
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--media-bg);
+    overflow: hidden;
+    min-height: 132px;
+    display: flex;
+    flex-direction: column;
+  }
+  .preview-bar { display: flex; gap: 5px; padding: 10px 12px; border-bottom: 1px solid var(--border-color); background: var(--bg-surface); }
+  .preview-bar span { width: 7px; height: 7px; border-radius: 50%; background: var(--border-color); }
+  .preview-bar span:first-child { background: var(--accent-pink); }
+  .preview-body { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 18px 16px; font-size: 0.92rem; color: var(--text-primary); background-image: radial-gradient(var(--border-color) 0.7px, transparent 0.7px); background-size: 14px 14px; }
+  .preview-prompt { color: var(--accent-strong); }
+  .preview-title { font-weight: 600; }
+  .preview-cursor { color: var(--accent-primary); animation: blink 1.4s steps(2, start) infinite; }
+  @keyframes blink { to { visibility: hidden; } }
+  @media (max-width: 860px) {
+    .project-row { grid-template-columns: minmax(0, 1fr) 190px; gap: 16px; }
+    .project-index { display: none; }
+    .project-preview { min-height: 110px; }
+    .preview-body { font-size: 0.78rem; padding: 14px 12px; }
+  }
+  @media (max-width: 600px) {
+    .project-row { grid-template-columns: 1fr; }
+    .project-preview { order: -1; min-height: 78px; }
+    .preview-bar { padding: 7px 10px; }
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSortedPosts, getCategoryTree, type CategoryNode } from '../../lib/content';
+
+const posts = await getSortedPosts();
+const tree = getCategoryTree(posts);
+const total = (nodes: CategoryNode[]): number => nodes.reduce((n, c) => n + 1 + total(c.children), 0);
+---
+<BaseLayout title="Categories" description="按分类浏览 Xendr1a 的技术笔记与 CTF Writeup。">
+  <div class="container">
+    <header class="page-hero">
+      <div>
+        <div class="eyebrow">CATEGORIES</div>
+        <h1>Categories</h1>
+      </div>
+      <p class="hero-note">Topics collected across {posts.length} notes — CTF writeups, CVE reproductions, and web fundamentals.</p>
+    </header>
+    <div class="cat-grid">
+      {tree.map((node) => (
+        <section class="cat-group">
+          <a class="cat-parent" href={node.url}>
+            <span class="cat-name">{node.name}</span>
+            <span class="cat-count mono">{node.posts.length}</span>
+          </a>
+          {node.children.length > 0 && (
+            <ul class="cat-children">
+              {node.children.map((child) => (
+                <li>
+                  <a href={child.url}>
+                    <span>{child.name}</span>
+                    <span class="mono">{child.posts.length}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+    </div>
+    <p class="total mono">{total(tree)} categories · {posts.length} notes</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .cat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; padding-top: 12px; }
+  .cat-group { padding: 24px 0; border-bottom: 1px solid var(--border-color); }
+  .cat-parent { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .cat-parent:hover .cat-name { color: var(--accent-strong); }
+  .cat-name { font-size: 1.22rem; font-weight: 500; transition: color 0.15s; }
+  .cat-count { font-size: 0.72rem; color: var(--text-secondary); }
+  .cat-children { list-style: none; margin: 12px 0 0; padding: 0 0 0 12px; border-left: 1px solid var(--border-color); }
+  .cat-children li a { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; font-size: 0.85rem; color: var(--text-secondary); transition: color 0.15s, padding 0.15s; }
+  .cat-children li a:hover { color: var(--accent-strong); padding-left: 4px; }
+  .cat-children .mono { font-size: 0.68rem; }
+  .total { color: var(--text-secondary); font-size: 0.7rem; padding: 20px 0; margin: 0; }
+  @media (max-width: 760px) { .cat-grid { grid-template-columns: 1fr; } }
+</style>

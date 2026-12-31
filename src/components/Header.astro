@@ -1,0 +1,147 @@
+---
+import { site } from '../data/site';
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="/" aria-label={site.title}>
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">xendr1a</span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      {site.nav.map((item) => (
+        <a class:list={['nav-link', { active: isActive(item.href) }]} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <div class="nav-actions">
+      <a class="icon-btn" href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.3 1.3a11.4 11.4 0 0 0-6 0C7.9 2.7 6.9 3 6.9 3a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 5.5 9.4c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22" />
+        </svg>
+      </a>
+      <button class="icon-btn" id="search-open" type="button" aria-label="搜索文章">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="m16 16 4.5 4.5" />
+        </svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换明暗主题">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    padding: 16px 0 8px;
+    background: linear-gradient(to bottom, var(--bg-primary) 55%, transparent);
+  }
+  .nav-shell {
+    width: min(100% - 40px, var(--max-width));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 10px 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-soft);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 1.02rem;
+    letter-spacing: -0.01em;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--text-primary);
+    box-shadow: 0 0 0 4px var(--accent-pink);
+  }
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-inline: auto;
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+  }
+  .nav-link {
+    position: relative;
+    padding: 6px 14px;
+    border-radius: 10px;
+    color: var(--text-secondary);
+    transition: color 0.15s, background 0.15s;
+  }
+  .nav-link:hover { color: var(--text-primary); background: var(--bg-secondary); }
+  .nav-link.active { color: var(--text-primary); background: var(--bg-secondary); }
+  .nav-link.active::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 1px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent-strong);
+    transform: translateX(-50%);
+  }
+  .nav-actions { display: flex; align-items: center; gap: 6px; }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    transition: color 0.15s, border-color 0.15s, transform 0.15s;
+  }
+  .icon-btn:hover { color: var(--accent-strong); border-color: var(--accent-primary); transform: translateY(-1px); }
+  :global([data-theme='dark']) .icon-sun { display: none; }
+  :global([data-theme='light']) .icon-moon { display: none; }
+  @media (max-width: 760px) {
+    .site-header { padding-top: 10px; }
+    .nav-shell {
+      width: min(100% - 28px, var(--max-width));
+      flex-wrap: wrap;
+      row-gap: 8px;
+      padding: 9px 12px;
+      border-radius: 16px;
+    }
+    .brand { margin-right: auto; }
+    .main-nav {
+      order: 3;
+      width: 100%;
+      margin: 0;
+      justify-content: center;
+      gap: 2px;
+      font-size: 0.8rem;
+    }
+    .nav-link { padding: 4px 10px; }
+    .nav-actions { gap: 4px; }
+    .icon-btn { width: 32px; height: 32px; }
+  }
+</style>

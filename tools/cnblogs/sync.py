@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-way sync: Hexo ``source/_posts/*.md`` -> cnblogs MetaWeblog API.
+"""One-way sync: Astro ``src/content/posts/*.md`` -> cnblogs MetaWeblog API.
 
 Standard library only. The local Markdown files are the single source of truth;
 the remote copy is never read back for editing (Markdown posts are returned as
@@ -39,8 +39,8 @@ from typing import Any, Iterable, Mapping, Sequence
 # --------------------------------------------------------------------------
 
 ROOT = Path(__file__).resolve().parents[2]
-POSTS_DIR = ROOT / "source" / "_posts"
-SOURCE_DIR = ROOT / "source"
+POSTS_DIR = ROOT / "src" / "content" / "posts"
+SOURCE_DIR = ROOT / "public"
 IMG_DIR = SOURCE_DIR / "img"
 STATE_FILE = Path(__file__).resolve().parent / "state.json"
 IMAGES_FILE = Path(__file__).resolve().parent / "images.json"
@@ -363,7 +363,7 @@ def substitute_images(body: str, urls: Mapping[str, str]) -> str:
 
 
 def permalink_map(posts: Sequence[Post]) -> dict[str, str]:
-    """Map ``/YYYY/MM/DD/hexo-slug/`` -> cnblogs URL using state.json."""
+    """Map ``/YYYY/MM/DD/<slug>/`` -> cnblogs URL using state.json."""
     state = load_json(STATE_FILE, {})
     mapping: dict[str, str] = {}
     for post in posts:
@@ -495,7 +495,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
         f"已同步 {len(changed)} 篇 | 缺失图片 {missing_total} 个"
     )
     if missing_total:
-        eprint(f"错误: {missing_total} 个图片引用不存在于 source/img/，先修复再推送。")
+        eprint(f"错误: {missing_total} 个图片引用不存在于 public/img/，先修复再推送。")
         return 1
     return 0
 
@@ -1120,7 +1120,7 @@ def cmd_reconcile(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="sync.py",
-        description="Hexo source/_posts -> 博客园 单向同步工具（标准库实现）",
+        description="Astro src/content/posts -> 博客园 单向同步工具（标准库实现）",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
