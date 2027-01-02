@@ -14,40 +14,40 @@
 }
 
 /* ============================================================
-   Lichen & Ink (苔墨) — tokens
+   Lavender Mist — tokens
    ============================================================ */
 :root {
   color-scheme: light;
 
   /* Paper surfaces */
-  --bg-primary: #E9EEE5;
-  --bg-surface: #F1F4EC;
-  --bg-secondary: #DDE5DB;
+  --bg-primary: #FCFAFD;
+  --bg-surface: #FFFDFF;
+  --bg-secondary: #F5F0F9;
 
   /* Ink */
-  --text-primary: #2F3832;
-  --text-secondary: #525E57;
+  --text-primary: #393340;
+  --text-secondary: #6B5F78;
 
   /* Accents */
-  --accent-primary: #2E6A5D;
-  --accent-hover: #214F45;
-  --accent-soft: #8FB3A6;
-  --accent-warm: #7D4E33;
+  --accent-primary: #78668F;
+  --accent-hover: #604C78;
+  --accent-soft: #D5C8E1;
+  --accent-warm: #B2768E;
 
   /* Rules & surfaces */
-  --border-color: #CCD5C9;
-  --border-strong: #AEBBAE;
-  --year-color: #D8E1D5;
-  --media-bg: #E0E7DD;
-  --code-bg: #DFE7DD;
-  --inline-code-bg: #D8E2D6;
-  --inline-code-text: #245A4F;
-  --selection-bg: #C4D7C7;
-  --mark-bg: #E6D5AB;
-  --backdrop: rgba(31, 39, 34, 0.42);
-  --header-bg: #E9EEE5;
-  --shadow-soft: 0 18px 48px rgba(30, 40, 34, 0.14);
-  --focus-ring: #2E6A5D;
+  --border-color: #ECE5F1;
+  --border-strong: #DCD1E5;
+  --year-color: #F2ECF7;
+  --media-bg: #F5F0F9;
+  --code-bg: #F7F2FA;
+  --inline-code-bg: #F2ECF8;
+  --inline-code-text: #63507E;
+  --selection-bg: #E7DCEF;
+  --mark-bg: #F7DDE5;
+  --backdrop: rgba(48, 36, 60, 0.42);
+  --header-bg: #FCFAFD;
+  --shadow-soft: 0 18px 48px rgba(70, 50, 85, 0.12);
+  --focus-ring: #78668F;
 
   /* Type */
   --font-body: 'LXGW WenKai', 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', Georgia, 'Times New Roman', serif;
@@ -65,31 +65,31 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --bg-primary: #1A201D;
-  --bg-surface: #212824;
-  --bg-secondary: #2A322D;
+  --bg-primary: #231E29;
+  --bg-surface: #2B2532;
+  --bg-secondary: #342D3C;
 
-  --text-primary: #D2DAD2;
-  --text-secondary: #9FA9A0;
+  --text-primary: #DDD5E5;
+  --text-secondary: #B9AEC6;
 
-  --accent-primary: #88B8A6;
-  --accent-hover: #B0D4C5;
-  --accent-soft: #5E8578;
-  --accent-warm: #C68F6F;
+  --accent-primary: #CCB9DF;
+  --accent-hover: #E6D8F2;
+  --accent-soft: #7E708F;
+  --accent-warm: #DDB4C8;
 
-  --border-color: #333C36;
-  --border-strong: #46524B;
-  --year-color: #252D28;
-  --media-bg: #1F2622;
-  --code-bg: #151A18;
-  --inline-code-bg: #2A342E;
-  --inline-code-text: #A8CDBD;
-  --selection-bg: #34514A;
-  --mark-bg: #4A4130;
-  --backdrop: rgba(8, 11, 9, 0.62);
-  --header-bg: #1A201D;
+  --border-color: #443B4E;
+  --border-strong: #5A4D66;
+  --year-color: #2E2736;
+  --media-bg: #29232F;
+  --code-bg: #1D1823;
+  --inline-code-bg: #3A3244;
+  --inline-code-text: #E1D2F0;
+  --selection-bg: #4A3C5F;
+  --mark-bg: #4A3647;
+  --backdrop: rgba(10, 7, 14, 0.62);
+  --header-bg: #231E29;
   --shadow-soft: 0 20px 56px rgba(0, 0, 0, 0.45);
-  --focus-ring: #9CC9B8;
+  --focus-ring: #DCC9EE;
 }
 
 /* ============================================================

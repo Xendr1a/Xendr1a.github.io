@@ -1,45 +1,45 @@
 import { defineConfig } from 'astro/config';
 
-// Lichen & Ink code themes: moss ink, verdigris keywords, ochre strings, clay numbers.
-const lichenLight = {
-  name: 'lichen-light',
+// Lavender Mist code themes: muted lavender keywords, blush strings and numerals, mist-slate functions.
+const lavenderLight = {
+  name: 'lavender-light',
   type: 'light',
   colors: {
-    'editor.background': '#DFE7DD',
-    'editor.foreground': '#2F3832',
+    'editor.background': '#F7F2FA',
+    'editor.foreground': '#393340',
   },
   tokenColors: [
-    { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: '#59685F', fontStyle: 'italic' } },
-    { scope: ['keyword', 'storage', 'keyword.control', 'keyword.operator', 'keyword.other'], settings: { foreground: '#2E6A5D' } },
-    { scope: ['string', 'string.quoted', 'string.template', 'punctuation.definition.string'], settings: { foreground: '#75552B' } },
-    { scope: ['constant.numeric', 'constant.language', 'constant.character', 'constant.other'], settings: { foreground: '#86503A' } },
-    { scope: ['entity.name.function', 'support.function', 'meta.function-call'], settings: { foreground: '#3A5C69' } },
-    { scope: ['entity.name.type', 'entity.name.class', 'support.type', 'support.class', 'entity.other.inherited-class'], settings: { foreground: '#58652F' } },
-    { scope: ['entity.name.tag', 'entity.other.attribute-name', 'support.type.property-name'], settings: { foreground: '#86503A' } },
-    { scope: ['variable', 'variable.other', 'variable.parameter'], settings: { foreground: '#2F3832' } },
-    { scope: ['punctuation', 'meta.brace'], settings: { foreground: '#4D5A53' } },
-    { scope: ['invalid', 'invalid.illegal'], settings: { foreground: '#963A32' } },
+    { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: '#776B83', fontStyle: 'italic' } },
+    { scope: ['keyword', 'storage', 'keyword.control', 'keyword.operator', 'keyword.other'], settings: { foreground: '#78668F' } },
+    { scope: ['string', 'string.quoted', 'string.template', 'punctuation.definition.string'], settings: { foreground: '#8E5E73' } },
+    { scope: ['constant.numeric', 'constant.language', 'constant.character', 'constant.other'], settings: { foreground: '#995A74' } },
+    { scope: ['entity.name.function', 'support.function', 'meta.function-call'], settings: { foreground: '#5C688C' } },
+    { scope: ['entity.name.type', 'entity.name.class', 'support.type', 'support.class', 'entity.other.inherited-class'], settings: { foreground: '#6D5D96' } },
+    { scope: ['entity.name.tag', 'entity.other.attribute-name', 'support.type.property-name'], settings: { foreground: '#8E5E73' } },
+    { scope: ['variable', 'variable.other', 'variable.parameter'], settings: { foreground: '#393340' } },
+    { scope: ['punctuation', 'meta.brace'], settings: { foreground: '#5B5368' } },
+    { scope: ['invalid', 'invalid.illegal'], settings: { foreground: '#B23A52' } },
   ],
 };
 
-const lichenDark = {
-  name: 'lichen-dark',
+const lavenderDark = {
+  name: 'lavender-dark',
   type: 'dark',
   colors: {
-    'editor.background': '#151A18',
-    'editor.foreground': '#D2DAD2',
+    'editor.background': '#1D1823',
+    'editor.foreground': '#DDD5E5',
   },
   tokenColors: [
-    { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: '#849289', fontStyle: 'italic' } },
-    { scope: ['keyword', 'storage', 'keyword.control', 'keyword.operator', 'keyword.other'], settings: { foreground: '#88B8A6' } },
-    { scope: ['string', 'string.quoted', 'string.template', 'punctuation.definition.string'], settings: { foreground: '#C9A873' } },
-    { scope: ['constant.numeric', 'constant.language', 'constant.character', 'constant.other'], settings: { foreground: '#D29A7C' } },
-    { scope: ['entity.name.function', 'support.function', 'meta.function-call'], settings: { foreground: '#9DB6C0' } },
-    { scope: ['entity.name.type', 'entity.name.class', 'support.type', 'support.class', 'entity.other.inherited-class'], settings: { foreground: '#B0C48C' } },
-    { scope: ['entity.name.tag', 'entity.other.attribute-name', 'support.type.property-name'], settings: { foreground: '#D29A7C' } },
-    { scope: ['variable', 'variable.other', 'variable.parameter'], settings: { foreground: '#D2DAD2' } },
-    { scope: ['punctuation', 'meta.brace'], settings: { foreground: '#A3ADA4' } },
-    { scope: ['invalid', 'invalid.illegal'], settings: { foreground: '#E38B8B' } },
+    { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: '#A99FB6', fontStyle: 'italic' } },
+    { scope: ['keyword', 'storage', 'keyword.control', 'keyword.operator', 'keyword.other'], settings: { foreground: '#CCB9DF' } },
+    { scope: ['string', 'string.quoted', 'string.template', 'punctuation.definition.string'], settings: { foreground: '#DDB4C8' } },
+    { scope: ['constant.numeric', 'constant.language', 'constant.character', 'constant.other'], settings: { foreground: '#E1B6CA' } },
+    { scope: ['entity.name.function', 'support.function', 'meta.function-call'], settings: { foreground: '#BFCBE8' } },
+    { scope: ['entity.name.type', 'entity.name.class', 'support.type', 'support.class', 'entity.other.inherited-class'], settings: { foreground: '#D6BDEC' } },
+    { scope: ['entity.name.tag', 'entity.other.attribute-name', 'support.type.property-name'], settings: { foreground: '#DDB4C8' } },
+    { scope: ['variable', 'variable.other', 'variable.parameter'], settings: { foreground: '#DDD5E5' } },
+    { scope: ['punctuation', 'meta.brace'], settings: { foreground: '#B6ACC4' } },
+    { scope: ['invalid', 'invalid.illegal'], settings: { foreground: '#F08CA4' } },
   ],
 };
 
@@ -49,7 +49,7 @@ export default defineConfig({
   build: { format: 'directory' },
   markdown: {
     shikiConfig: {
-      themes: { light: lichenLight, dark: lichenDark },
+      themes: { light: lavenderLight, dark: lavenderDark },
       wrap: true,
     },
   },

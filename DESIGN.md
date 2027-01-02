@@ -1,4 +1,4 @@
-# Design Notes — Lichen & Ink / 苔墨
+# Design Notes — Lavender Mist
 
 ## Positioning
 
@@ -7,15 +7,14 @@ marginalia written for future self and shared for anyone chasing the same proble
 product landing page. The visual world is an editorial field notebook: paper, ink, margin notes, indexed
 entries, and thin rules.
 
-**Direction:** *Lichen & Ink (苔墨)* — cool lichen-tinted paper, deep moss-ink text, a restrained verdigris
-accent for links and state, and a dry clay accent used only for small secondary marks. Low-glare surfaces
-(paper/surface/subtle within a few lightness steps), soft hairline borders, no pure black or white, no
-purple, no saturated blue, no gradients, no glassmorphism, no card stacks.
+**Direction:** *Lavender Mist* — milk-white paper, very pale mist-lavender surfaces, dusty-lavender links
+and state, and a pale blush-pink accent for small secondary marks. The palette is deliberately light and
+quiet: hierarchy comes from soft lightness steps, 1px hairlines, type weight and spacing, not dark blocks.
+No pure black or white, no saturated purple/pink fields, no gradients, no glassmorphism, no card stacks.
 
-The previous "Lavender Mist" palette, floating glass nav pill, taped note card, project teasers, and
-thumbnail cards are removed as anti-references. The structure keeps the earlier editorial direction: top
-nav, editorial article index with large year numerals as background, right-side Tags column on the blog
-list, thin dividers.
+The previous "Lichen & Ink" green palette, floating glass nav pill, taped note card, project teasers, and
+thumbnail cards stay removed. The structure keeps the editorial direction: top nav, editorial article
+index with large year numerals as background, right-side Tags column on the blog list, thin dividers.
 
 ## Color tokens
 
@@ -26,53 +25,53 @@ Named CSS custom properties live in `src/styles/global.css`. Contrast is measure
 
 | Token | Hex | Role | Contrast vs `--bg-primary` |
 |---|---|---|---|
-| `--bg-primary` | `#E9EEE5` | Page paper (cool lichen) | — |
-| `--bg-surface` | `#F1F4EC` | Raised reading surface (modal, inputs) | 1.06:1 vs bg |
-| `--bg-secondary` | `#DDE5DB` | Subtle fills: tags, table heads, hover | — |
-| `--text-primary` | `#2F3832` | Body, headings | 10.29:1 |
-| `--text-secondary` | `#525E57` | Secondary copy, meta, dates | 5.76:1 |
-| `--accent-primary` | `#2E6A5D` | Links, active states, focus ring | 5.34:1 |
-| `--accent-hover` | `#214F45` | Accent hover | 7.86:1 |
-| `--accent-soft` | `#8FB3A6` | Decorative underline / soft accent | 1.94:1 (non-text) |
-| `--accent-warm` | `#7D4E33` | Dry clay: list markers, small secondary marks | 5.92:1 |
-| `--border-color` | `#CCD5C9` | Hairline dividers | 1.28:1 |
-| `--border-strong` | `#AEBBAE` | Stronger rules, controls | 1.69:1 |
-| `--year-color` | `#D8E1D5` | Large background year numerals | 1.14:1 (decorative) |
-| `--code-bg` | `#DFE7DD` | Code block background | 1.07:1 vs bg |
-| `--inline-code-bg` | `#D8E2D6` | Inline code fill | — |
-| `--inline-code-text` | `#245A4F` | Inline code text | 5.95:1 vs inline bg |
-| `--selection-bg` | `#C4D7C7` | Text selection (text 8.02:1 vs selection) | — |
-| `--mark-bg` | `#E6D5AB` | Search highlight (text 8.35:1) | — |
-| `--focus-ring` | `#2E6A5D` | Focus outline (2px, 3px offset) | 5.34:1 |
+| `--bg-primary` | `#FCFAFD` | Page paper (milk white with a hint of lavender) | — |
+| `--bg-surface` | `#FFFDFF` | Raised reading surface (modal, inputs) | 1.03:1 vs bg |
+| `--bg-secondary` | `#F5F0F9` | Subtle fills: tags, table heads, hover | — |
+| `--text-primary` | `#393340` | Body, headings | 11.75:1 |
+| `--text-secondary` | `#6B5F78` | Secondary copy, meta, dates | 5.73:1 |
+| `--accent-primary` | `#78668F` | Links, active states, focus ring | 4.94:1 |
+| `--accent-hover` | `#604C78` | Accent hover | 7.22:1 |
+| `--accent-soft` | `#D5C8E1` | Decorative underline / soft accent | 1.54:1 (non-text) |
+| `--accent-warm` | `#B2768E` | Pale blush: list markers, small secondary marks | 3.44:1 (marker/non-text) |
+| `--border-color` | `#ECE5F1` | Hairline dividers | 1.19:1 |
+| `--border-strong` | `#DCD1E5` | Stronger rules, controls | 1.42:1 |
+| `--year-color` | `#F2ECF7` | Large background year numerals | 1.12:1 (decorative) |
+| `--code-bg` | `#F7F2FA` | Code block background | 1.06:1 vs bg |
+| `--inline-code-bg` | `#F2ECF8` | Inline code fill | — |
+| `--inline-code-text` | `#63507E` | Inline code text | 6.09:1 vs inline bg |
+| `--selection-bg` | `#E7DCEF` | Text selection (text 9.23:1 vs selection) | — |
+| `--mark-bg` | `#F7DDE5` | Search highlight (text 9.54:1) | — |
+| `--focus-ring` | `#78668F` | Focus outline (2px, 3px offset) | 4.94:1 |
 
 ### Dark mode
 
 | Token | Hex | Role | Contrast vs `--bg-primary` |
 |---|---|---|---|
-| `--bg-primary` | `#1A201D` | Page ground (deep pine-charcoal) | — |
-| `--bg-surface` | `#212824` | Raised surface | 1.10:1 vs bg |
-| `--bg-secondary` | `#2A322D` | Subtle fills, hover | — |
-| `--text-primary` | `#D2DAD2` | Body, headings | 11.59:1 |
-| `--text-secondary` | `#9FA9A0` | Secondary copy, meta, dates | 6.83:1 |
-| `--accent-primary` | `#88B8A6` | Links, active states | 7.45:1 |
-| `--accent-hover` | `#B0D4C5` | Accent hover | 10.31:1 |
-| `--accent-soft` | `#5E8578` | Decorative underline / soft accent | 4.02:1 (large/non-text) |
-| `--accent-warm` | `#C68F6F` | Dry clay: list markers, small secondary marks | 5.96:1 |
-| `--border-color` | `#333C36` | Hairline dividers | 1.45:1 |
-| `--border-strong` | `#46524B` | Stronger rules, controls | 2.03:1 |
-| `--year-color` | `#252D28` | Large background year numerals | 1.17:1 (decorative) |
-| `--code-bg` | `#151A18` | Code block background | 1.06:1 vs bg |
-| `--inline-code-bg` | `#2A342E` | Inline code fill | — |
-| `--inline-code-text` | `#A8CDBD` | Inline code text | 7.45:1 vs inline bg |
-| `--selection-bg` | `#34514A` | Text selection (text 6.07:1) | — |
-| `--mark-bg` | `#4A4130` | Search highlight (text 7.03:1) | — |
-| `--focus-ring` | `#9CC9B8` | Focus outline | 9.04:1 |
+| `--bg-primary` | `#231E29` | Page ground (soft plum-charcoal, not black) | — |
+| `--bg-surface` | `#2B2532` | Raised surface | 1.10:1 vs bg |
+| `--bg-secondary` | `#342D3C` | Subtle fills, hover | — |
+| `--text-primary` | `#DDD5E5` | Body, headings | 11.42:1 |
+| `--text-secondary` | `#B9AEC6` | Secondary copy, meta, dates | 7.70:1 |
+| `--accent-primary` | `#CCB9DF` | Links, active states | 8.98:1 |
+| `--accent-hover` | `#E6D8F2` | Accent hover | 12.00:1 |
+| `--accent-soft` | `#7E708F` | Decorative underline / soft accent | 3.57:1 (non-text) |
+| `--accent-warm` | `#DDB4C8` | Pale blush: list markers, small secondary marks | 8.87:1 |
+| `--border-color` | `#443B4E` | Hairline dividers | 1.54:1 |
+| `--border-strong` | `#5A4D66` | Stronger rules, controls | 2.09:1 |
+| `--year-color` | `#2E2736` | Large background year numerals | 1.13:1 (decorative) |
+| `--code-bg` | `#1D1823` | Code block background | 1.07:1 vs bg |
+| `--inline-code-bg` | `#3A3244` | Inline code fill | — |
+| `--inline-code-text` | `#E1D2F0` | Inline code text | 8.54:1 vs inline bg |
+| `--selection-bg` | `#4A3C5F` | Text selection (text 7.00:1) | — |
+| `--mark-bg` | `#4A3647` | Search highlight (text 7.71:1) | — |
+| `--focus-ring` | `#DCC9EE` | Focus outline | 10.57:1 |
 
 ### Code syntax themes
 
-`astro.config.mjs` defines `lichen-light` / `lichen-dark` Shiki themes derived from the same families:
-moss-ink base, verdigris keywords, dry-ochre strings, clay numerals, muted slate functions, moss types,
-and grey-green comments. Code blocks sit on `--code-bg`, not the default GitHub white/near-black, so the
+`astro.config.mjs` defines `lavender-light` / `lavender-dark` Shiki themes derived from the same families:
+muted lavender keywords, blush strings and numbers, mist-slate functions, pale lavender types, and
+plum-grey comments. Code blocks sit on `--code-bg`, not the default GitHub white/near-black, so the
 palette stays continuous between prose and code.
 
 ## Typography
@@ -105,7 +104,7 @@ palette stays continuous between prose and code.
 - Post list component: no thumbnails (most posts had generic placeholders), no numbered badges; title
   hierarchy precedes summary and meta. Used on home, blog, category and tag pages.
 - Post page: header (breadcrumb, WenKai title, lead, meta/categories/tags) → 760px article + 200px sticky
-  TOC → two-column text-only prev/next nav on a hairline. Reading progress is a 2px verdigris line.
+  TOC → two-column text-only prev/next nav on a hairline. Reading progress is a 2px lavender line.
 - Archives: year groups with the same background-numeral motif, date/title rows on hairlines.
 - Categories: two-column index of groups with counts and nested child rows; no cards.
 - Tags: weighted book-index style list (no pill boxes), size varying by frequency.
@@ -124,14 +123,14 @@ palette stays continuous between prose and code.
 - Interactive states: hover, focus-visible, active nav, current TOC section, search active row, copy
   button feedback (`COPY` → `COPIED`), modal backdrop, empty search result hint.
 - `data-theme` on `<html>` (persisted in `localStorage` under `xendr1a-theme`); inline head script prevents
-flash; native `color-scheme` and theme-color updated to `#E9EEE5` / `#1A201D`.
+flash; native `color-scheme` and theme-color updated to `#FCFAFD` / `#231E29`.
 
 ## Accessibility floor
 
 - Body and all small text ≥ 4.5:1 on their surface in both themes (measured above; secondary text is
-  5.76:1 light / 6.83:1 dark; on `--bg-secondary` fills 5.26:1 / 5.44:1). Large decorative text only
-  for year watermarks (`aria-hidden`, `--year-color`, intentionally below 3:1).
-- Visible `:focus-visible` ring from `--focus-ring`, ≥ 5.4:1 light / 9.0:1 dark against the page.
+  5.73:1 light / 7.70:1 dark; on `--bg-secondary` fills 5.30:1 / 6.26:1; links 4.94:1 / 8.98:1). Large
+  decorative text only for year watermarks (`aria-hidden`, `--year-color`, intentionally below 3:1).
+- Visible `:focus-visible` ring from `--focus-ring`, 4.94:1 light / 10.57:1 dark against the page.
 - Selection, caret, scrollbars, and search highlight use palette tokens rather than browser defaults.
 - Decorative year numerals, thumbnails (removed), and brand mark are `aria-hidden`; icons are inline SVG.
 - Hit targets for icon controls ≥ 34px desktop / 38px mobile with spacing; nav links padded.
