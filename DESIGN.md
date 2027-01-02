@@ -48,24 +48,24 @@ Named CSS custom properties live in `src/styles/global.css`. Contrast is measure
 
 | Token | Hex | Role | Contrast vs `--bg-primary` |
 |---|---|---|---|
-| `--bg-primary` | `#231E29` | Page ground (soft plum-charcoal, not black) | — |
-| `--bg-surface` | `#2B2532` | Raised surface | 1.10:1 vs bg |
-| `--bg-secondary` | `#342D3C` | Subtle fills, hover | — |
-| `--text-primary` | `#DDD5E5` | Body, headings | 11.42:1 |
-| `--text-secondary` | `#B9AEC6` | Secondary copy, meta, dates | 7.70:1 |
-| `--accent-primary` | `#CCB9DF` | Links, active states | 8.98:1 |
-| `--accent-hover` | `#E6D8F2` | Accent hover | 12.00:1 |
-| `--accent-soft` | `#7E708F` | Decorative underline / soft accent | 3.57:1 (non-text) |
-| `--accent-warm` | `#DDB4C8` | Pale blush: list markers, small secondary marks | 8.87:1 |
-| `--border-color` | `#443B4E` | Hairline dividers | 1.54:1 |
-| `--border-strong` | `#5A4D66` | Stronger rules, controls | 2.09:1 |
-| `--year-color` | `#2E2736` | Large background year numerals | 1.13:1 (decorative) |
-| `--code-bg` | `#1D1823` | Code block background | 1.07:1 vs bg |
-| `--inline-code-bg` | `#3A3244` | Inline code fill | — |
-| `--inline-code-text` | `#E1D2F0` | Inline code text | 8.54:1 vs inline bg |
-| `--selection-bg` | `#4A3C5F` | Text selection (text 7.00:1) | — |
-| `--mark-bg` | `#4A3647` | Search highlight (text 7.71:1) | — |
-| `--focus-ring` | `#DCC9EE` | Focus outline | 10.57:1 |
+| `--bg-primary` | `#38333F` | Page ground (soft plum-grey, not black) | — |
+| `--bg-surface` | `#403A48` | Raised surface | 1.12:1 vs bg |
+| `--bg-secondary` | `#484151` | Subtle fills, hover | — |
+| `--text-primary` | `#D0C8D6` | Body, headings | 7.54:1 |
+| `--text-secondary` | `#B9AFC4` | Secondary copy, meta, dates | 5.83:1 |
+| `--accent-primary` | `#C4B3D4` | Links, active states | 6.27:1 |
+| `--accent-hover` | `#DCCFE8` | Accent hover | 8.25:1 |
+| `--accent-soft` | `#7E728C` | Decorative underline / soft accent | 2.73:1 (non-text) |
+| `--accent-warm` | `#D2AFC0` | Pale blush: list markers, small secondary marks | 6.21:1 |
+| `--border-color` | `#554D5F` | Hairline dividers | 1.53:1 |
+| `--border-strong` | `#675D73` | Stronger rules, controls | 1.98:1 |
+| `--year-color` | `#403947` | Large background year numerals | 1.11:1 (decorative) |
+| `--code-bg` | `#322C39` | Code block background | 1.10:1 vs bg |
+| `--inline-code-bg` | `#4A4254` | Inline code fill | — |
+| `--inline-code-text` | `#D9CBE8` | Inline code text | 6.21:1 vs inline bg |
+| `--selection-bg` | `#5C506B` | Text selection (text 4.59:1) | — |
+| `--mark-bg` | `#5B4654` | Search highlight (text 5.27:1) | — |
+| `--focus-ring` | `#D2C1E2` | Focus outline | 7.28:1 |
 
 ### Code syntax themes
 
@@ -123,14 +123,14 @@ palette stays continuous between prose and code.
 - Interactive states: hover, focus-visible, active nav, current TOC section, search active row, copy
   button feedback (`COPY` → `COPIED`), modal backdrop, empty search result hint.
 - `data-theme` on `<html>` (persisted in `localStorage` under `xendr1a-theme`); inline head script prevents
-flash; native `color-scheme` and theme-color updated to `#FCFAFD` / `#231E29`.
+flash; native `color-scheme` and theme-color updated to `#FCFAFD` / `#38333F`.
 
 ## Accessibility floor
 
 - Body and all small text ≥ 4.5:1 on their surface in both themes (measured above; secondary text is
-  5.73:1 light / 7.70:1 dark; on `--bg-secondary` fills 5.30:1 / 6.26:1; links 4.94:1 / 8.98:1). Large
+  5.73:1 light / 5.83:1 dark; on `--bg-secondary` fills 5.30:1 / 4.65:1; links 4.94:1 / 6.27:1). Large
   decorative text only for year watermarks (`aria-hidden`, `--year-color`, intentionally below 3:1).
-- Visible `:focus-visible` ring from `--focus-ring`, 4.94:1 light / 10.57:1 dark against the page.
+- Visible `:focus-visible` ring from `--focus-ring`, 4.94:1 light / 7.28:1 dark against the page.
 - Selection, caret, scrollbars, and search highlight use palette tokens rather than browser defaults.
 - Decorative year numerals, thumbnails (removed), and brand mark are `aria-hidden`; icons are inline SVG.
 - Hit targets for icon controls ≥ 34px desktop / 38px mobile with spacing; nav links padded.
