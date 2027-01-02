@@ -1,0 +1,42 @@
+/* Lavender Mist · dark theme for giscus */
+:root {
+  --color-canvas-default: #38333F;
+  --color-canvas-overlay: #403A48;
+  --color-canvas-inset: #484151;
+  --color-canvas-subtle: #484151;
+  --color-border-default: #554D5F;
+  --color-border-muted: #4E4757;
+  --color-neutral-muted: rgba(196, 179, 212, 0.14);
+  --color-accent-fg: #C4B3D4;
+  --color-accent-emphasis: #C4B3D4;
+  --color-accent-muted: rgba(196, 179, 212, 0.3);
+  --color-accent-subtle: #4A4255;
+  --color-fg-default: #D0C8D6;
+  --color-fg-muted: #B9AFC4;
+  --color-fg-subtle: #9C90AA;
+  --color-fg-on-emphasis: #38333F;
+  --color-btn-text: #D0C8D6;
+  --color-btn-bg: #403A48;
+  --color-btn-border: #554D5F;
+  --color-btn-hover-bg: #484151;
+  --color-btn-hover-border: #6A6176;
+  --color-btn-active-bg: #514A5B;
+  --color-btn-active-border: #6A6176;
+  --color-btn-primary-text: #38333F;
+  --color-btn-primary-bg: #C4B3D4;
+  --color-btn-primary-border: #C4B3D4;
+  --color-btn-primary-hover-bg: #D2C3E0;
+  --color-btn-primary-hover-border: #D2C3E0;
+  --color-btn-primary-selected-bg: #D2C3E0;
+  --color-btn-primary-disabled-text: #38333F;
+  --color-btn-primary-disabled-bg: #7A7186;
+  --color-btn-primary-disabled-border: #7A7186;
+  --color-action-list-item-default-hover-bg: #484151;
+  --color-segmented-control-bg: #484151;
+  --color-segmented-control-button-bg: #403A48;
+  --color-segmented-control-button-selected-border: #6A6176;
+  --color-primer-shadow-inset: inset 0 1px 0 rgba(0, 0, 0, 0.15);
+  --color-primer-shadow-focus: 0 0 0 3px rgba(196, 179, 212, 0.25);
+  --color-social-reaction-bg-hover: #484151;
+  --color-social-reaction-bg-reacted-hover: #4A4255;
+}

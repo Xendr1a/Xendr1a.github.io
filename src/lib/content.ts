@@ -45,14 +45,6 @@ export function postBody(post: Post): string {
   return (post as Post & { body?: string }).body ?? '';
 }
 
-export function getFirstImage(post: Post): string | null {
-  const body = postBody(post);
-  const md = body.match(/!\[[^\]]*\]\((\/img\/[^)\s]+)\)/);
-  if (md) return md[1];
-  const html = body.match(/<img[^>]+src=["'](\/img\/[^"']+)["']/);
-  return html ? html[1] : null;
-}
-
 export function readingTime(post: Post): number {
   const body = postBody(post);
   const cjk = (body.match(/[\u4e00-\u9fff]/g) || []).length;

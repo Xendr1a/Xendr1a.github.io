@@ -6,8 +6,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <header class="site-header">
   <div class="nav-shell">
     <a class="brand" href="/" aria-label={site.title}>
-      <span class="brand-dot" aria-hidden="true"></span>
-      <span class="brand-name">xendr1a</span>
+      <span class="brand-name">xendr1a</span><span class="brand-tick" aria-hidden="true">.</span>
     </a>
     <nav class="main-nav" aria-label="主导航">
       {site.nav.map((item) => (
@@ -46,102 +45,90 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     position: sticky;
     top: 0;
     z-index: 60;
-    padding: 16px 0 8px;
-    background: linear-gradient(to bottom, var(--bg-primary) 55%, transparent);
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
   }
   .nav-shell {
-    width: min(100% - 40px, var(--max-width));
+    width: min(100% - 48px, var(--max-width));
     margin: 0 auto;
+    min-height: 64px;
     display: flex;
     align-items: center;
-    gap: 24px;
-    padding: 10px 18px;
-    border: 1px solid var(--border-color);
-    border-radius: 18px;
-    background: var(--header-bg);
-    backdrop-filter: blur(12px);
-    box-shadow: var(--shadow-soft);
+    gap: 28px;
   }
   .brand {
     display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: 1.02rem;
-    letter-spacing: -0.01em;
+    align-items: baseline;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.16rem;
+    letter-spacing: 0.01em;
+    color: var(--text-primary);
   }
-  .brand-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--text-primary);
-    box-shadow: 0 0 0 4px var(--accent-pink);
+  .brand-tick {
+    color: var(--accent-primary);
+    font-family: var(--font-body);
+    font-weight: 700;
+    margin-left: 1px;
   }
   .main-nav {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 26px;
     margin-inline: auto;
-    font-family: var(--font-mono);
-    font-size: 0.86rem;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
   }
   .nav-link {
     position: relative;
-    padding: 6px 14px;
-    border-radius: 10px;
+    padding: 5px 0;
     color: var(--text-secondary);
-    transition: color 0.15s, background 0.15s;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
   }
-  .nav-link:hover { color: var(--text-primary); background: var(--bg-secondary); }
-  .nav-link.active { color: var(--text-primary); background: var(--bg-secondary); }
-  .nav-link.active::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: 1px;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--accent-strong);
-    transform: translateX(-50%);
+  .nav-link:hover { color: var(--text-primary); }
+  .nav-link.active {
+    color: var(--text-primary);
+    border-bottom-color: var(--accent-primary);
   }
-  .nav-actions { display: flex; align-items: center; gap: 6px; }
+  .nav-actions { display: flex; align-items: center; gap: 4px; margin-left: auto; }
   .icon-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 34px;
     height: 34px;
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-surface);
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
     color: var(--text-secondary);
-    transition: color 0.15s, border-color 0.15s, transform 0.15s;
+    transition: color 0.15s, background 0.15s, border-color 0.15s;
   }
-  .icon-btn:hover { color: var(--accent-strong); border-color: var(--accent-primary); transform: translateY(-1px); }
+  .icon-btn:hover {
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+  }
   :global([data-theme='dark']) .icon-sun { display: none; }
   :global([data-theme='light']) .icon-moon { display: none; }
   @media (max-width: 760px) {
-    .site-header { padding-top: 10px; }
     .nav-shell {
       width: min(100% - 28px, var(--max-width));
       flex-wrap: wrap;
-      row-gap: 8px;
-      padding: 9px 12px;
-      border-radius: 16px;
+      row-gap: 0;
+      padding-top: 6px;
     }
-    .brand { margin-right: auto; }
+    .brand { font-size: 1.08rem; line-height: 52px; }
     .main-nav {
       order: 3;
       width: 100%;
       margin: 0;
-      justify-content: center;
-      gap: 2px;
-      font-size: 0.8rem;
+      gap: 20px;
+      font-size: 0.78rem;
+      padding: 4px 0 9px;
+      border-top: 1px solid var(--border-color);
     }
-    .nav-link { padding: 4px 10px; }
-    .nav-actions { gap: 4px; }
-    .icon-btn { width: 32px; height: 32px; }
+    .nav-link { padding: 4px 0; }
+    .icon-btn { width: 38px; height: 38px; }
   }
 </style>

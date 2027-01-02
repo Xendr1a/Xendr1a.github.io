@@ -9,7 +9,6 @@ const grouped = groupByYear(posts);
   <div class="container">
     <header class="page-hero">
       <div>
-        <div class="eyebrow">ARCHIVE</div>
         <h1>Archive</h1>
       </div>
       <p class="hero-note">Everything in one place, grouped by year and date. {posts.length} notes in total.</p>
@@ -18,17 +17,18 @@ const grouped = groupByYear(posts);
     <div class="archive-body">
       {grouped.map(({ year, posts: yp }) => (
         <section class="archive-year">
+          <span class="year-watermark" aria-hidden="true">{year}</span>
           <div class="archive-year-head">
-            <h2 class="mono">{year}</h2>
-            <span class="mono count">{yp.length} notes</span>
+            <h2>{year}</h2>
+            <span class="count">{yp.length} notes</span>
           </div>
           <ul class="archive-list">
             {yp.map((post) => (
               <li>
                 <a href={postUrl(post)}>
-                  <time class="mono" datetime={postDate(post)}>{formatDate(postDate(post))}</time>
+                  <time datetime={postDate(post)}>{formatDate(postDate(post))}</time>
                   <span class="title">{post.data.title}</span>
-                  <span class="arrow mono" aria-hidden="true">→</span>
+                  <span class="arrow" aria-hidden="true">→</span>
                 </a>
               </li>
             ))}
@@ -40,24 +40,61 @@ const grouped = groupByYear(posts);
 </BaseLayout>
 
 <style>
-  .archive-body { padding: 20px 0 0; }
-  .archive-year { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--border-color); }
-  .archive-year-head { position: sticky; top: 104px; align-self: start; }
-  .archive-year-head h2 { font-size: 1.4rem; font-weight: 500; margin: 0; }
-  .archive-year-head .count { font-size: 0.68rem; color: var(--text-secondary); }
-  .archive-list { list-style: none; margin: 0; padding: 0; }
-  .archive-list li { border-bottom: 1px dashed var(--border-color); }
-  .archive-list li:last-child { border-bottom: 0; }
-  .archive-list a { display: flex; align-items: baseline; gap: 16px; padding: 11px 4px; transition: background 0.15s, padding 0.15s; border-radius: 8px; }
-  .archive-list a:hover { background: var(--bg-secondary); padding-left: 12px; }
-  .archive-list time { font-size: 0.72rem; color: var(--text-secondary); flex: none; }
-  .archive-list .title { flex: 1; font-size: 0.98rem; }
-  .archive-list .arrow { color: var(--accent-primary); opacity: 0; transition: opacity 0.15s; }
-  .archive-list a:hover .arrow { opacity: 1; }
-  @media (max-width: 760px) {
-    .archive-year { grid-template-columns: 1fr; gap: 8px; padding: 20px 0; }
-    .archive-year-head { position: static; display: flex; align-items: baseline; gap: 10px; }
-    .archive-list a { flex-wrap: wrap; gap: 2px 12px; }
-    .archive-list .title { flex-basis: 100%; order: 2; }
+  .archive-body { padding: 8px 0 0; }
+  .archive-year { position: relative; padding: 4px 0 16px; }
+  .archive-year-head {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 14px 0 8px;
+  }
+  .archive-year-head h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.24rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .archive-year-head .count {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+  .archive-list { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; }
+  .archive-list li { border-bottom: 1px solid var(--border-color); }
+  .archive-list a {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr) 16px;
+    align-items: baseline;
+    gap: 14px;
+    padding: 11px 2px;
+  }
+  .archive-list time {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+    color: var(--text-secondary);
+  }
+  .archive-list .title {
+    font-size: 1rem;
+    color: var(--text-primary);
+    transition: color 0.15s;
+  }
+  .archive-list .arrow {
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    color: var(--accent-primary);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.18s, transform 0.18s;
+  }
+  .archive-list a:hover .title { color: var(--accent-primary); }
+  .archive-list a:hover .arrow { opacity: 1; transform: translateX(0); }
+  @media (max-width: 640px) {
+    .archive-list a { grid-template-columns: 1fr; gap: 2px; padding: 12px 0; }
+    .archive-list .arrow { display: none; }
   }
 </style>

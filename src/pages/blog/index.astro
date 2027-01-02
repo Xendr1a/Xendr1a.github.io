@@ -1,51 +1,71 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostList from '../../components/PostList.astro';
-import { getSortedPosts, groupByYear } from '../../lib/content';
+import { getSortedPosts, getTagList, groupByYear } from '../../lib/content';
 
 const posts = await getSortedPosts();
 const grouped = groupByYear(posts);
-let offset = 0;
+const tags = getTagList(posts);
 ---
-<BaseLayout title="Writing notes" description="Xendr1a 的全部技术笔记与 CTF Writeup：按年份整理的编辑式归档。">
+<BaseLayout title="Writing notes" description="Xendr1a 的笔记与 Writeup：按年份整理的编辑式归档。">
   <div class="container">
     <header class="page-hero">
       <div>
-        <div class="eyebrow">NOTEBOOK ARCHIVE</div>
         <h1>Writing notes</h1>
       </div>
       <p class="hero-note">Loose pages, technical margins, and small notes gathered into a readable stack.</p>
     </header>
 
-    <div class="blog-tools mono">
-      <span>{posts.length} notes · {grouped.length} years</span>
-      <div class="blog-tools-links">
-        <a href="/archives/">Archive</a>
-        <a href="/tags/">Tags</a>
-        <a href="/categories/">Categories</a>
-        <a href="/rss.xml">RSS</a>
-      </div>
-    </div>
+    <div class="blog-layout">
+      <div class="blog-main">
+        <div class="blog-tools">
+          <span>{posts.length} notes · {grouped.length} years</span>
+          <div class="blog-tools-links">
+            <a href="/archives/">Archive</a>
+            <a href="/tags/">Tags</a>
+            <a href="/categories/">Categories</a>
+            <a href="/rss.xml">RSS</a>
+          </div>
+        </div>
 
-    {grouped.map(({ year, posts: yearPosts }) => {
-      const start = offset;
-      offset += yearPosts.length;
-      return (
-        <section class="year-block">
-          <div class="year-label mono">
-            <span class="year">{year}</span>
-            <span class="year-count">{yearPosts.length} notes</span>
-          </div>
-          <div class="year-list">
-            <PostList posts={yearPosts} startIndex={start} compact />
-          </div>
-        </section>
-      );
-    })}
+        {grouped.map(({ year, posts: yearPosts }) => (
+          <section class="year-group">
+            <span class="year-watermark" aria-hidden="true">{year}</span>
+            <div class="year-head">
+              <h2>{year}</h2>
+              <span class="year-count">{yearPosts.length} notes</span>
+            </div>
+            <div class="year-list">
+              <PostList posts={yearPosts} compact />
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <aside class="blog-sidebar" aria-label="Tags">
+        <h2 class="sidebar-heading">Tags</h2>
+        <div class="tag-list">
+          {tags.map((tag) => (
+            <a class="side-tag" href={tag.url}>
+              <span class="hash" aria-hidden="true">#</span>{tag.name}
+              <span class="count">{tag.posts.length}</span>
+            </a>
+          ))}
+        </div>
+        <a class="sidebar-all" href="/tags/">All tags →</a>
+      </aside>
+    </div>
   </div>
 </BaseLayout>
 
 <style>
+  .blog-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 216px;
+    gap: 64px;
+    align-items: start;
+  }
+  .blog-main { min-width: 0; }
   .blog-tools {
     display: flex;
     justify-content: space-between;
@@ -53,31 +73,94 @@ let offset = 0;
     gap: 16px;
     flex-wrap: wrap;
     padding: 18px 0;
-    font-size: 0.72rem;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
     color: var(--text-secondary);
   }
   .blog-tools-links { display: flex; gap: 18px; }
-  .blog-tools-links a:hover { color: var(--accent-strong); }
-  .year-block {
-    display: grid;
-    grid-template-columns: 128px minmax(0, 1fr);
-    gap: 24px;
-    padding: 26px 0 10px;
-    border-top: 1px solid var(--border-color);
-  }
-  .year-label {
+  .blog-tools-links a { transition: color 0.15s; }
+  .blog-tools-links a:hover { color: var(--accent-primary); }
+
+  .year-group { position: relative; padding: 4px 0 14px; }
+  .year-head {
+    position: relative;
+    z-index: 1;
     display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding-top: 26px;
-    position: sticky;
-    top: 104px;
-    align-self: start;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 0 8px;
   }
-  .year { font-size: 1.1rem; color: var(--text-primary); letter-spacing: 0.04em; }
-  .year-count { font-size: 0.68rem; color: var(--text-secondary); }
-  @media (max-width: 760px) {
-    .year-block { grid-template-columns: 1fr; gap: 0; padding-top: 18px; }
-    .year-label { position: static; flex-direction: row; align-items: baseline; gap: 10px; padding: 8px 0 2px; }
+  .year-head h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.24rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+  }
+  .year-count {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
+  }
+  .year-list { position: relative; z-index: 1; }
+
+  .blog-sidebar {
+    position: sticky;
+    top: 98px;
+    align-self: start;
+    max-height: calc(100vh - 122px);
+    overflow-y: auto;
+    padding-right: 4px;
+    font-family: var(--font-ui);
+  }
+  .sidebar-heading {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-size: 1.04rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+  .tag-list { display: flex; flex-direction: column; gap: 2px; }
+  .side-tag {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 3px 0;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    transition: color 0.15s;
+  }
+  .side-tag .hash { color: var(--accent-primary); font-family: var(--font-mono); font-size: 0.9em; }
+  .side-tag .count {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+  .side-tag:hover { color: var(--accent-primary); }
+  .sidebar-all {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 0.75rem;
+    color: var(--accent-primary);
+  }
+  .sidebar-all:hover { color: var(--accent-hover); }
+  .blog-sidebar::-webkit-scrollbar { width: 4px; }
+  .blog-sidebar::-webkit-scrollbar-thumb { border: 0; border-radius: 4px; }
+
+  @media (max-width: 900px) {
+    .blog-layout { grid-template-columns: 1fr; gap: 40px; }
+    .blog-sidebar {
+      position: static;
+      max-height: none;
+      overflow: visible;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+    }
+    .tag-list { flex-direction: row; flex-wrap: wrap; gap: 4px 20px; }
+    .side-tag { padding: 2px 0; }
+    .side-tag .count { margin-left: 2px; }
   }
 </style>
