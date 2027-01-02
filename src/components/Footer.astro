@@ -19,7 +19,6 @@ const year = new Date().getFullYear();
   </div>
   <div class="footer-bottom container">
     <span>© {year} {site.author} · 还要拐几个弯才能到呢</span>
-    <span>以 Astro 构建 · Lavender Mist</span>
   </div>
 </footer>
 
@@ -62,9 +61,7 @@ const year = new Date().getFullYear();
     padding-top: 14px;
     border-top: 1px solid var(--border-color);
     display: flex;
-    justify-content: space-between;
-    gap: 10px 24px;
-    flex-wrap: wrap;
+    justify-content: flex-start;
     font-family: var(--font-ui);
     font-size: 0.75rem;
     color: var(--text-secondary);

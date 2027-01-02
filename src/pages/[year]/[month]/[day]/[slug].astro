@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import Toc from '../../../../components/Toc.astro';
+import Giscus from '../../../../components/Giscus.astro';
 import { getSortedPosts, postUrl, postDate, formatDate, readingTime, slugify, type Post } from '../../../../lib/content';
 import { site } from '../../../../data/site';
 
@@ -101,6 +102,8 @@ const jsonLd = {
         </a>
       ) : <span></span>}
     </nav>
+
+    <Giscus />
   </div>
 </BaseLayout>
 

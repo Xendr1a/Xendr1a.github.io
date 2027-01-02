@@ -1,0 +1,92 @@
+---
+// giscus (GitHub Discussions) 评论区配置。
+// 仓库 Discussions 开启并安装 giscus app 后，把 Announcements 分类 ID 填到 categoryId 即可启用。
+const repo = 'Xendr1a/Xendr1a.github.io';
+const repoId = 'R_kgDOS3XKig';
+const category = 'Announcements';
+const categoryId = 'DIC_kwDOS3XKis4DO_Z-';
+const enabled = categoryId.length > 0;
+---
+
+<section class="comments" aria-label="评论">
+  <h2 class="comments-title">评论</h2>
+  {enabled ? (
+    <div class="giscus-wrap">
+      <script
+        is:inline
+        src="https://giscus.app/client.js"
+        data-repo={repo}
+        data-repo-id={repoId}
+        data-category={category}
+        data-category-id={categoryId}
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="light"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async
+      ></script>
+    </div>
+  ) : (
+    <p class="comments-empty">评论区还没开，先留个空位。</p>
+  )}
+</section>
+
+<script>
+  const LIGHT = 'https://xendr1a.github.io/giscus-light.css';
+  const DARK = 'https://xendr1a.github.io/giscus-dark.css';
+
+  function currentTheme(): string {
+    return document.documentElement.dataset.theme === 'dark' ? DARK : LIGHT;
+  }
+
+  function sendTheme() {
+    const frame = document.querySelector<HTMLIFrameElement>('iframe.giscus-frame');
+    if (!frame?.contentWindow) return;
+    frame.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: currentTheme() } } },
+      'https://giscus.app'
+    );
+  }
+
+  const observer = new MutationObserver(sendTheme);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  // giscus 首次加载时 data-theme 仍是 light，加载完成后按当前主题再同步一次。
+  const wrap = document.querySelector('.giscus-wrap');
+  if (wrap) {
+    const sync = () => sendTheme();
+    new MutationObserver(sync).observe(wrap, { childList: true, subtree: true });
+    sync();
+  }
+</script>
+
+<style>
+  .comments {
+    margin: 56px 0 0;
+    padding-top: 28px;
+    border-top: 1px solid var(--border-color);
+    max-width: 880px;
+  }
+  .comments-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin: 0 0 18px;
+  }
+  .comments-empty {
+    margin: 0;
+    padding: 18px 20px;
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+  .giscus-wrap { min-height: 180px; }
+</style>
